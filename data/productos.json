@@ -374,6 +374,104 @@
       "tallas": [
         "26"
       ]
+    },
+    {
+      "id": "11-modelo-laila-negro",
+      "nombre": "Jeans Metal Modelo Laila - Negro",
+      "categoria": "Flare",
+      "precio_regular": 72,
+      "precio_oferta": null,
+      "imagenes": [
+        "assets/img/products/11-laila-negro-2.jpg",
+        "assets/img/products/11-laila-negro-1.jpg",
+        "assets/img/products/11-laila-negro-3.jpg"
+      ],
+      "tallas": [
+        "26",
+        "28"
+      ],
+      "stock_tallas": [
+        {
+          "talla": "26",
+          "stock": 1
+        },
+        {
+          "talla": "28",
+          "stock": 1
+        }
+      ],
+      "colores": [
+        {
+          "nombre": "Negro",
+          "hex": "#1E1E20"
+        }
+      ],
+      "material": "",
+      "descripcion": "Jeans Metal Modelo Laila Negro con corte Flare de tiro alto y silueta estilizada que realza la figura.",
+      "en_stock": true,
+      "destacado": true
+    },
+    {
+      "id": "12-modelo-laila-blanco",
+      "nombre": "Jeans Metal Modelo Laila - Blanco",
+      "categoria": "Flare",
+      "precio_regular": 72,
+      "precio_oferta": null,
+      "imagenes": [
+        "assets/img/products/12-laila-blanco-2.jpg",
+        "assets/img/products/12-laila-blanco-1.jpg",
+        "assets/img/products/12-laila-blanco-3.jpg"
+      ],
+      "tallas": [
+        "28"
+      ],
+      "stock_tallas": [
+        {
+          "talla": "28",
+          "stock": 1
+        }
+      ],
+      "colores": [
+        {
+          "nombre": "Blanco",
+          "hex": "#F7F7F5"
+        }
+      ],
+      "material": "",
+      "descripcion": "Jeans Metal Modelo Laila Blanco de corte Flare y tiro alto, fresco, luminoso y versátil para cualquier ocasión.",
+      "en_stock": true,
+      "destacado": true
+    },
+    {
+      "id": "13-modelo-leopardo",
+      "nombre": "Jeans Metal Modelo Leopardo",
+      "categoria": "Straight",
+      "precio_regular": 72,
+      "precio_oferta": null,
+      "imagenes": [
+        "assets/img/products/13-leopardo-3.jpg",
+        "assets/img/products/13-leopardo-2.jpg",
+        "assets/img/products/13-leopardo-1.jpg"
+      ],
+      "tallas": [
+        "26"
+      ],
+      "stock_tallas": [
+        {
+          "talla": "26",
+          "stock": 1
+        }
+      ],
+      "colores": [
+        {
+          "nombre": "Leopardo",
+          "hex": "#5B4B42"
+        }
+      ],
+      "material": "",
+      "descripcion": "Jeans Metal Modelo Leopardo de corte Straight (pierna recta) y estampado animal print en tendencia.",
+      "en_stock": true,
+      "destacado": true
     }
   ]
 }
