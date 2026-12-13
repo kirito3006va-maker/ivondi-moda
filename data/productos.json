@@ -472,6 +472,35 @@
       "descripcion": "Jeans Metal Modelo Leopardo de corte Straight (pierna recta) y estampado animal print en tendencia.",
       "en_stock": true,
       "destacado": true
+    },
+    {
+      "id": "14-modelo-friset",
+      "nombre": "Jeans Metal Modelo Friset - Celeste",
+      "categoria": "Flare",
+      "precio_regular": 65,
+      "precio_oferta": null,
+      "imagenes": [
+        "assets/img/products/14-friset-2.jpg",
+        "assets/img/products/14-friset-1.jpg",
+        "assets/img/products/14-friset-3.jpg"
+      ],
+      "tallas": [
+        "26",
+        "28",
+        "30",
+        "32"
+      ],
+      "stock_tallas": [],
+      "colores": [
+        {
+          "nombre": "Celeste",
+          "hex": "#8AB4D8"
+        }
+      ],
+      "material": "",
+      "descripcion": "Jeans Metal Modelo Friset Celeste de corte Flare con lavado denim claro y tiro alto favorecedor.",
+      "en_stock": true,
+      "destacado": true
     }
   ]
 }
