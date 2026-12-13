@@ -1,0 +1,116 @@
+{
+  "productos": [
+    {
+      "id": "ivondi-jean-mom-01",
+      "nombre": "Jean Mom Fit Tiro Alto Vintage",
+      "categoria": "Jeans",
+      "precio_regular": 139.9,
+      "precio_oferta": 109.9,
+      "imagenes": [
+        "assets/img/products/ivondi-jean-mom.jpg"
+      ],
+      "tallas": ["28", "30", "32"],
+      "colores": [
+        { "nombre": "Azul Vintage", "hex": "#4E6E91" },
+        { "nombre": "Celeste Hielo", "hex": "#9BB8D3" },
+        { "nombre": "Negro Lavado", "hex": "#2D2E32" }
+      ],
+      "descripcion": "Jean mom fit de tiro ultra alto que estiliza la cintura sin ajustar de más. Denim rígido suave al tacto con 2% elastano para máxima comodidad diaria.",
+      "en_stock": true,
+      "destacado": true
+    },
+    {
+      "id": "ivondi-pantalon-palazzo-02",
+      "nombre": "Pantalón Palazzo Sastrero Pinzas",
+      "categoria": "Pantalones",
+      "precio_regular": 129.9,
+      "precio_oferta": 99.9,
+      "imagenes": [
+        "assets/img/products/ivondi-palazzo.jpg"
+      ],
+      "tallas": ["28", "30", "32"],
+      "colores": [
+        { "nombre": "Beige Arena", "hex": "#D8C5B0" },
+        { "nombre": "Negro Clásico", "hex": "#1F1F21" },
+        { "nombre": "Borgoña", "hex": "#4A1818" }
+      ],
+      "descripcion": "Pantalón palazzo de caída fluida con pinzas delanteras y pretina anatómica. Ideal para oficina, eventos o looks casual chic con zapatillas o tacos.",
+      "en_stock": true,
+      "destacado": true
+    },
+    {
+      "id": "ivondi-jean-cargo-03",
+      "nombre": "Jean Wide Leg Cargo Urbano",
+      "categoria": "Jeans",
+      "precio_regular": 149.9,
+      "precio_oferta": null,
+      "imagenes": [
+        "assets/img/products/ivondi-jean-cargo.jpg"
+      ],
+      "tallas": ["28", "30", "32"],
+      "colores": [
+        { "nombre": "Denim Medio", "hex": "#5C7899" },
+        { "nombre": "Gris Carbón", "hex": "#4B4E53" }
+      ],
+      "descripcion": "Corte wide leg amplio y alargador con bolsillos utilitarios laterales funcionales. Costuras reforzadas y lavado artesanal.",
+      "en_stock": true,
+      "destacado": true
+    },
+    {
+      "id": "ivondi-top-corset-04",
+      "nombre": "Top Corset Rib Manga Corta",
+      "categoria": "Polos y Tops",
+      "precio_regular": 69.9,
+      "precio_oferta": 54.9,
+      "imagenes": [
+        "assets/img/products/ivondi-top-rib.jpg"
+      ],
+      "tallas": ["S", "M", "L"],
+      "colores": [
+        { "nombre": "Rosa Mariposa", "hex": "#F4B6C9" },
+        { "nombre": "Marfil", "hex": "#FBF7F2" },
+        { "nombre": "Chocolate", "hex": "#4A1818" }
+      ],
+      "descripcion": "Top entallado en tela rib algodón peruano de alto gramaje con corte frontal estilizador. No trasluce y combina perfecto con jeans de tiro alto.",
+      "en_stock": true,
+      "destacado": false
+    },
+    {
+      "id": "ivondi-casaca-denim-05",
+      "nombre": "Casaca Denim Cropped Essential",
+      "categoria": "Casacas",
+      "precio_regular": 159.9,
+      "precio_oferta": 129.9,
+      "imagenes": [
+        "assets/img/products/ivondi-casaca-denim.jpg"
+      ],
+      "tallas": ["S", "M", "L"],
+      "colores": [
+        { "nombre": "Índigo Clásico", "hex": "#3B5978" },
+        { "nombre": "Celeste Claro", "hex": "#A9C4DC" }
+      ],
+      "descripcion": "Casaca denim de largo cropped ligeramente oversize, con botones metálicos inoxidables y bolsillos delanteros con solapa.",
+      "en_stock": true,
+      "destacado": false
+    },
+    {
+      "id": "ivondi-conjunto-sastrero-06",
+      "nombre": "Conjunto Chaleco & Pantalón Sastrero",
+      "categoria": "Conjuntos",
+      "precio_regular": 199.9,
+      "precio_oferta": 164.9,
+      "imagenes": [
+        "assets/img/products/ivondi-conjunto-sastrero.jpg"
+      ],
+      "tallas": ["S", "M", "L", "28", "30", "32"],
+      "colores": [
+        { "nombre": "Palo Rosa", "hex": "#C998A1" },
+        { "nombre": "Crema", "hex": "#EFE7DC" },
+        { "nombre": "Negro", "hex": "#222021" }
+      ],
+      "descripcion": "Set completo de dos piezas en tela sastrera fresca: chaleco entallado con botones forrados y pantalón de pierna recta y tiro alto.",
+      "en_stock": true,
+      "destacado": true
+    }
+  ]
+}

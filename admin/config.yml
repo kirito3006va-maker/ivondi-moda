@@ -1,0 +1,185 @@
+# ==============================================================================
+# Decap CMS — Panel Visual Independiente para IVONDI Moda Femenina
+# ==============================================================================
+
+backend:
+  name: git-gateway
+  branch: main
+
+  # Si prefieres alojar en Vercel con autenticación GitHub:
+  # name: github
+  # repo: kirito3006va-maker/ivondi-moda
+  # branch: main
+
+# local_backend: true
+
+locale: "es"
+
+media_folder: "assets/img/uploads"
+public_folder: "assets/img/uploads"
+
+collections:
+  - name: "tienda"
+    label: "Administrar IVONDI"
+    files:
+      - name: "catalogo"
+        label: "Catálogo de Prendas IVONDI"
+        file: "data/productos.json"
+        description: "Agrega pantalones, jeans o conjuntos, sube fotos, edita precios de oferta o marca tallas agotadas."
+        fields:
+          - name: "productos"
+            label: "Prendas en Tienda"
+            widget: "list"
+            summary: "{{fields.categoria}} · {{fields.nombre}} — S/ {{fields.precio_regular}}"
+            minimize_collapsed: true
+            fields:
+              - label: "ID único de la prenda"
+                name: "id"
+                widget: "string"
+                hint: "Sin espacios ni tildes (ej: ivondi-jean-07)."
+
+              - label: "Nombre de la prenda"
+                name: "nombre"
+                widget: "string"
+
+              - label: "Categoría"
+                name: "categoria"
+                widget: "select"
+                options:
+                  - "Pantalones"
+                  - "Jeans"
+                  - "Polos y Tops"
+                  - "Casacas"
+                  - "Conjuntos"
+                  - "Vestidos y Faldas"
+
+              - label: "Precio Regular (S/)"
+                name: "precio_regular"
+                widget: "number"
+                value_type: "float"
+                min: 0
+                step: 0.1
+
+              - label: "Precio Oferta (S/)"
+                name: "precio_oferta"
+                widget: "number"
+                value_type: "float"
+                min: 0
+                step: 0.1
+                required: false
+                hint: "Opcional. Déjalo vacío si no está en descuento."
+
+              - label: "Fotografías"
+                name: "imagenes"
+                widget: "list"
+                min: 1
+                field:
+                  label: "Foto"
+                  name: "imagen"
+                  widget: "image"
+
+              - label: "Tallas disponibles"
+                name: "tallas"
+                widget: "list"
+                default: ["28", "30", "32"]
+                field:
+                  label: "Talla"
+                  name: "talla"
+                  widget: "string"
+                hint: "Ej: 28, 30, 32 o S, M, L."
+
+              - label: "Colores"
+                name: "colores"
+                widget: "list"
+                summary: "{{fields.nombre}}"
+                fields:
+                  - { label: "Nombre del color", name: "nombre", widget: "string" }
+                  - { label: "Tono visual", name: "hex", widget: "color", enableAlpha: false }
+
+              - label: "Descripción"
+                name: "descripcion"
+                widget: "text"
+
+              - label: "En stock (Disponible para comprar)"
+                name: "en_stock"
+                widget: "boolean"
+                default: true
+
+              - label: "Prenda Destacada"
+                name: "destacado"
+                widget: "boolean"
+                default: false
+
+      - name: "configuracion"
+        label: "Configuración, WhatsApp y Envíos"
+        file: "data/config.json"
+        description: "Actualiza el WhatsApp de pedidos IVONDI, redes sociales, tarifas de envío y banner principal."
+        fields:
+          - label: "Datos de IVONDI"
+            name: "tienda"
+            widget: "object"
+            fields:
+              - { label: "Nombre de la tienda", name: "nombre", widget: "string" }
+              - { label: "Moneda", name: "moneda", widget: "string", default: "PEN" }
+              - { label: "Símbolo", name: "simbolo_moneda", widget: "string", default: "S/" }
+              - { label: "WhatsApp de pedidos (con 51, sin +)", name: "whatsapp", widget: "string", hint: "Ejemplo: 51987654321" }
+              - { label: "WhatsApp visible", name: "whatsapp_display", widget: "string" }
+              - { label: "Correo de contacto", name: "correo_contacto", widget: "string" }
+              - { label: "Horario de atención", name: "horario_atencion", widget: "string" }
+
+          - label: "Redes Sociales"
+            name: "redes_sociales"
+            widget: "object"
+            fields:
+              - { label: "Instagram IVONDI", name: "instagram", widget: "string", required: false }
+              - { label: "TikTok IVONDI", name: "tiktok", widget: "string", required: false }
+              - { label: "Facebook IVONDI", name: "facebook", widget: "string", required: false }
+
+          - label: "Barra Superior de Anuncios"
+            name: "anuncios"
+            widget: "list"
+            field:
+              label: "Mensaje"
+              name: "mensaje"
+              widget: "string"
+
+          - label: "Configuración de Envíos (Perú)"
+            name: "envios"
+            widget: "object"
+            fields:
+              - { label: "Monto mínimo para envío GRATIS (S/)", name: "monto_envio_gratis", widget: "number", value_type: "float" }
+              - label: "Tarifas de envío (S/)"
+                name: "tarifas"
+                widget: "object"
+                fields:
+                  - { label: "Delivery domicilio Lima / Callao", name: "delivery_lima", widget: "number", value_type: "float" }
+                  - { label: "Agencia Shalom / Olva (Lima)", name: "agencia_lima", widget: "number", value_type: "float" }
+                  - { label: "Courier domicilio Provincias", name: "delivery_provincia", widget: "number", value_type: "float" }
+                  - { label: "Agencia Shalom / Olva Provincias", name: "agencia_provincia", widget: "number", value_type: "float" }
+              - label: "Tiempos estimados de entrega"
+                name: "tiempos"
+                widget: "object"
+                fields:
+                  - { label: "Tiempo Delivery Lima", name: "delivery_lima", widget: "string" }
+                  - { label: "Tiempo Agencia Lima", name: "agencia_lima", widget: "string" }
+                  - { label: "Tiempo Delivery Provincias", name: "delivery_provincia", widget: "string" }
+                  - { label: "Tiempo Agencia Provincias", name: "agencia_provincia", widget: "string" }
+
+          - label: "Métodos de Pago"
+            name: "metodos_pago"
+            widget: "list"
+            summary: "{{fields.nombre}}"
+            fields:
+              - { label: "Identificador", name: "id", widget: "string" }
+              - { label: "Nombre visible", name: "nombre", widget: "string" }
+              - { label: "Detalle corto", name: "detalle", widget: "string" }
+
+          - label: "Banner Principal"
+            name: "banner"
+            widget: "object"
+            fields:
+              - { label: "Etiqueta superior", name: "etiqueta", widget: "string" }
+              - { label: "Título principal", name: "titulo", widget: "string" }
+              - { label: "Subtítulo", name: "subtitulo", widget: "text" }
+              - { label: "Texto del botón", name: "cta_texto", widget: "string" }
+              - { label: "Pastilla promocional", name: "destacado_texto", widget: "string" }

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IVONDI — Moda Femenina | Pantalones, Jeans &amp; Outfits Perú</title>
+  <meta
+    name="description"
+    content="IVONDI Moda Femenina: pantalones palazzo, jeans tiro alto en tallas 28, 30 y 32, tops y conjuntos con calce peruano real. Envíos a todo el Perú."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivondiBg: '#FAF0EE',
+            ivondiDark: '#4A1818',
+            ivondiPink: '#F4B6C9',
+            ivondiOffer: '#D61100'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Widget de Netlify Identity para capturar enlaces de invitación (#invite_token) -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-pink-200 selection:text-[#4A1818]">
+
+  <!-- ======================================================================
+       1. BARRA SUPERIOR DE ANUNCIOS (TICKER)
+       ====================================================================== -->
+  <div id="ticker-bar" class="ticker-bar overflow-hidden py-2 text-xs sm:text-[13px] font-medium tracking-wide">
+    <div id="ticker-track" class="ticker-track">
+      <span class="mx-6 whitespace-nowrap">IVONDI Moda Femenina · Envíos a todo el Perú</span>
+      <span class="mx-6 whitespace-nowrap">Yape, Plin, Transferencia o Contraentrega en Lima</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       2. HEADER IVONDI CON LOGO, NAVEGACIÓN RÁPIDA, BUSCADOR Y BOLSA
+       ====================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 bg-theme-header/95 backdrop-blur-md border-b border-theme shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 py-2.5 sm:py-3">
+
+        <!-- Logo oficial IVONDI -->
+        <a
+          href="#hero-section"
+          class="logo-frame-ivondi relative flex items-center justify-center w-[132px] sm:w-[158px] h-11 sm:h-12 rounded-xl overflow-hidden px-2 border border-[#4A1818]/12 shrink-0"
+          aria-label="IVONDI Moda Femenina - Inicio"
+        >
+          <img
+            src="assets/img/logo-ivondi.jpeg"
+            alt="IVONDI Moda Femenina"
+            class="logo-img-ivondi w-full h-full object-contain select-none"
+          />
+        </a>
+
+        <!-- Enlaces rápidos en escritorio -->
+        <nav aria-label="Categorías principales" class="hidden lg:flex items-center gap-5 text-xs font-bold uppercase tracking-wider text-theme-primary">
+          <button type="button" data-nav-cat="Todo" class="hover:text-[#7C4E4E] transition">Todo</button>
+          <button type="button" data-nav-cat="Jeans" class="hover:text-[#7C4E4E] transition">Jeans</button>
+          <button type="button" data-nav-cat="Pantalones" class="hover:text-[#7C4E4E] transition">Pantalones</button>
+          <button type="button" data-nav-cat="Conjuntos" class="hover:text-[#7C4E4E] transition">Conjuntos</button>
+          <a href="#guia-tallas" class="hover:text-[#7C4E4E] transition">Guía de tallas</a>
+        </nav>
+
+        <!-- Acciones derechas: Buscador desktop + Bolsa -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden md:block relative w-56 lg:w-64">
+            <input
+              id="search-input-desktop"
+              type="search"
+              placeholder="Buscar jeans, palazzo, top..."
+              aria-label="Buscar prendas"
+              class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-full bg-white/95 border border-theme text-theme-primary placeholder:text-theme-muted/70 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+            />
+            <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-theme-muted pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z" />
+            </svg>
+          </div>
+
+          <button
+            id="cart-open-btn"
+            type="button"
+            aria-label="Abrir bolsa de compras"
+            class="btn-brand flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold shadow-sm"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9Z" />
+            </svg>
+            <span class="hidden sm:inline">Bolsa</span>
+            <span id="cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-white text-[#4A1818]">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Buscador móvil -->
+      <div class="md:hidden pb-2.5">
+        <div class="relative">
+          <input
+            id="search-input-mobile"
+            type="search"
+            placeholder="Buscar pantalones, jeans, tops, tallas..."
+            aria-label="Buscar prendas en móvil"
+            class="w-full pl-9 pr-3 py-2 text-xs rounded-full bg-white border border-theme text-theme-primary placeholder:text-theme-muted/70 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+          />
+          <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-theme-muted pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       3. CONTENIDO PRINCIPAL
+       ====================================================================== -->
+  <main class="flex-1">
+
+    <!-- HERO EDITORIAL RETAIL IVONDI -->
+    <section id="hero-section" class="relative overflow-hidden bg-theme-primary pt-6 pb-8 sm:pt-10 sm:pb-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+
+          <div class="lg:col-span-6 space-y-4 sm:space-y-5 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wider uppercase border border-theme bg-white/85 text-theme-accent">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#4A1818]"></span>
+              <span id="hero-eyebrow">NUEVA COLECCIÓN · MODA FEMENINA</span>
+            </div>
+
+            <h1 id="hero-title" class="brand-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.12] text-theme-primary">
+              Pantalones &amp; Jeans que realzan tu silueta
+            </h1>
+
+            <p id="hero-subtitle" class="text-sm sm:text-base text-theme-muted max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Calce perfecto en tallas 28, 30 y 32. Telas stretch premium, tiros altos y diseños versátiles para todos tus días.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+              <a
+                href="#catalogo"
+                id="hero-cta"
+                class="btn-brand inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold shadow-md"
+              >
+                <span id="hero-cta-text">Explorar Colección</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+
+              <span id="hero-promo-pill" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-[#F4B6C9]/65 text-[#4A1818]">
+                ✨ Hasta 25% OFF en temporada
+              </span>
+            </div>
+
+            <!-- Accesos rápidos -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-2 text-xs">
+              <button type="button" data-quick-cat="Jeans" class="px-3.5 py-1.5 rounded-full bg-white/90 border border-theme text-theme-primary font-semibold hover:bg-[#F4B6C9]/50 transition">Jeans Tiro Alto</button>
+              <button type="button" data-quick-cat="Pantalones" class="px-3.5 py-1.5 rounded-full bg-white/90 border border-theme text-theme-primary font-semibold hover:bg-[#F4B6C9]/50 transition">Palazzo Sastrero</button>
+              <button type="button" data-quick-cat="Conjuntos" class="px-3.5 py-1.5 rounded-full bg-white/90 border border-theme text-theme-primary font-semibold hover:bg-[#F4B6C9]/50 transition">Conjuntos</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-lg mx-auto lg:max-w-none">
+              <div class="relative rounded-2xl overflow-hidden bg-white p-2 shadow-md border border-theme">
+                <img
+                  src="assets/img/products/ivondi-jean-mom.jpg"
+                  alt="Jean Mom Fit Tiro Alto IVONDI"
+                  class="w-full h-52 sm:h-72 object-cover rounded-xl"
+                />
+                <span class="absolute bottom-4 left-4 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#4A1818] shadow-sm">
+                  Tallas 28 · 30 · 32
+                </span>
+              </div>
+              <div class="relative rounded-2xl overflow-hidden bg-white p-2 shadow-md border border-theme mt-5 sm:mt-8">
+                <img
+                  src="assets/img/products/ivondi-palazzo.jpg"
+                  alt="Pantalón Palazzo Sastrero IVONDI"
+                  class="w-full h-52 sm:h-72 object-cover rounded-xl"
+                />
+                <span class="absolute bottom-4 left-4 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#4A1818] text-white shadow-sm">
+                  Calce Peruano Real
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRANJA DE PROPUESTA DE VALOR -->
+    <section class="bg-theme-alt/80 border-y border-theme py-5 sm:py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 text-center sm:text-left">
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2 rounded-xl">
+            <span class="text-xl sm:text-2xl shrink-0" aria-hidden="true">👖</span>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-theme-primary">Calce Peruano Real</h3>
+              <p class="text-[11px] sm:text-xs text-theme-muted leading-snug mt-0.5">Tiro alto moldeador en tallas 28, 30, 32 y S-L.</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2 rounded-xl">
+            <span class="text-xl sm:text-2xl shrink-0" aria-hidden="true">✨</span>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-theme-primary">Telas Stretch Premium</h3>
+              <p class="text-[11px] sm:text-xs text-theme-muted leading-snug mt-0.5">Denim y sastrero suaves que mantienen su forma.</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2 rounded-xl">
+            <span class="text-xl sm:text-2xl shrink-0" aria-hidden="true">🚚</span>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-theme-primary">Envíos a Todo el Perú</h3>
+              <p class="text-[11px] sm:text-xs text-theme-muted leading-snug mt-0.5">Delivery Lima/Callao y Shalom u Olva a provincias.</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2 rounded-xl">
+            <span class="text-xl sm:text-2xl shrink-0" aria-hidden="true">💳</span>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-theme-primary">Pago Seguro</h3>
+              <p class="text-[11px] sm:text-xs text-theme-muted leading-snug mt-0.5">Yape, Plin, Transferencia o Contraentrega en Lima.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. CATÁLOGO CON FILTROS POR CATEGORÍA, TALLA, BÚSQUEDA Y ORDEN
+         ====================================================================== -->
+    <section id="catalogo" class="py-8 sm:py-12 bg-theme-primary">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 sm:mb-7">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-theme-accent">
+              CATÁLOGO IVONDI
+            </span>
+            <h2 class="brand-heading text-2xl sm:text-3xl font-bold text-theme-primary mt-0.5">
+              Ropa &amp; Pantalones Femeninos
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-3 self-start sm:self-auto">
+            <span id="catalog-count" class="text-xs sm:text-sm text-theme-muted font-medium">
+              6 prendas
+            </span>
+            <select
+              id="sort-select"
+              aria-label="Ordenar prendas"
+              class="text-xs sm:text-sm bg-white border border-theme rounded-full px-3.5 py-1.5 text-theme-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+            >
+              <option value="featured">Destacados</option>
+              <option value="offers">En oferta primero</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filtros de Categoría -->
+        <div
+          id="category-filters"
+          role="tablist"
+          aria-label="Categorías de prendas"
+          class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3"
+        ></div>
+
+        <!-- Filtro de Talla -->
+        <div id="size-filter-bar" class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-6 text-xs">
+          <span class="font-semibold text-theme-muted mr-1">Filtrar por talla:</span>
+          <div id="size-filters" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <!-- Banner de búsqueda activa -->
+        <div id="search-feedback" class="hidden mb-5 p-3.5 rounded-2xl bg-white border border-theme flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <span id="search-feedback-text" class="text-theme-primary font-medium"></span>
+          <button id="clear-search-btn" type="button" class="underline font-semibold text-theme-accent">Limpiar búsqueda</button>
+        </div>
+
+        <!-- Cuadrícula de Prendas -->
+        <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-6"></div>
+
+        <!-- Estado vacío -->
+        <div id="empty-state" class="hidden text-center py-14 px-4 bg-white rounded-2xl border border-theme mt-4">
+          <p class="brand-heading text-xl font-semibold text-theme-primary mb-2">
+            No encontramos coincidencias exactas
+          </p>
+          <p class="text-sm text-theme-muted mb-5">
+            Prueba quitando algunos filtros o explora toda la colección IVONDI.
+          </p>
+          <button id="reset-filters-btn" type="button" class="btn-brand px-6 py-2.5 text-sm font-semibold">
+            Ver todo el catálogo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. GUÍA RÁPIDA DE TALLAS IVONDI
+         ====================================================================== -->
+    <section id="guia-tallas" class="bg-theme-alt py-10 sm:py-12 border-t border-theme">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-6">
+          <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-theme-accent">ELIGE CON CONFIANZA</span>
+          <h2 class="brand-heading text-2xl sm:text-3xl font-bold text-theme-primary mt-1">
+            Guía Rápida de Tallas IVONDI
+          </h2>
+          <p class="text-xs sm:text-sm text-theme-muted mt-1">
+            Medidas referenciales para jeans y pantalones de tiro alto con calce peruano.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-theme text-center shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-[#F4B6C9]/60 text-[#4A1818] mb-2">Talla 28 / S</span>
+            <p class="text-sm font-bold text-theme-primary">Cintura: 64 – 68 cm</p>
+            <p class="text-xs text-theme-muted mt-1">Cadera: 90 – 94 cm</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-theme text-center shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-[#F4B6C9]/60 text-[#4A1818] mb-2">Talla 30 / M</span>
+            <p class="text-sm font-bold text-theme-primary">Cintura: 69 – 74 cm</p>
+            <p class="text-xs text-theme-muted mt-1">Cadera: 95 – 99 cm</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-theme text-center shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-[#F4B6C9]/60 text-[#4A1818] mb-2">Talla 32 / L</span>
+            <p class="text-sm font-bold text-theme-primary">Cintura: 75 – 80 cm</p>
+            <p class="text-xs text-theme-muted mt-1">Cadera: 100 – 105 cm</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       6. FOOTER EXCLUSIVO IVONDI
+       ====================================================================== -->
+  <footer class="bg-white border-t border-theme pt-10 pb-8 text-theme-primary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-theme">
+
+        <div class="md:col-span-5 space-y-4">
+          <div class="logo-frame-ivondi w-40 h-14 rounded-xl border border-[#4A1818]/15 overflow-hidden px-2">
+            <img
+              src="assets/img/logo-ivondi.jpeg"
+              alt="IVONDI Moda Femenina"
+              class="logo-img-ivondi w-full h-full object-contain"
+            />
+          </div>
+          <p class="text-xs sm:text-sm text-theme-muted leading-relaxed max-w-md">
+            <strong>IVONDI Moda Femenina</strong>: prendas modernas, pantalones palazzo, jeans tiro alto y conjuntos diseñados para acompañarte con estilo y comodidad todos los días.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-theme-primary">Envíos y Pagos en Perú</h3>
+          <ul class="text-xs sm:text-sm text-theme-muted space-y-1.5">
+            <li>• Delivery en Lima Metropolitana y Callao (24-48h)</li>
+            <li>• Envíos a provincias vía <strong>Shalom</strong> y <strong>Olva Courier</strong></li>
+            <li id="footer-free-shipping-text">• Envío GRATIS en compras desde S/ 180</li>
+          </ul>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#742384] text-white">Yape</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#00C4B4] text-white">Plin</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-stone-100 text-stone-700 border border-stone-200">BCP / Interbank / BBVA</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-stone-100 text-stone-700 border border-stone-200">Contraentrega Lima</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-theme-primary">Síguenos y Escríbenos</h3>
+          <div id="footer-socials" class="flex flex-col gap-1.5 text-xs sm:text-sm text-theme-muted"></div>
+          <p id="footer-hours" class="text-[11px] text-theme-muted pt-1"></p>
+        </div>
+      </div>
+
+      <div class="pt-5 text-center sm:text-left text-xs text-theme-muted">
+        <p>© <span id="current-year"></span> IVONDI Moda Femenina · Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE MÓVIL -->
+  <button
+    id="floating-cart-btn"
+    type="button"
+    class="hidden fixed bottom-4 right-4 z-30 btn-brand px-4 py-3 shadow-xl flex items-center gap-2.5 text-xs font-bold md:hidden"
+  >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9Z" />
+    </svg>
+    <span>Ver bolsa (<span id="floating-cart-count">0</span>)</span>
+    <span id="floating-cart-total" class="px-2 py-0.5 rounded-full bg-white/20">S/ 0.00</span>
+  </button>
+
+  <!-- CARRITO LATERAL (DRAWER) -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div id="cart-backdrop" class="absolute inset-0 bg-black/45 backdrop-blur-[2px]"></div>
+
+    <aside class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-theme flex items-center justify-between bg-theme-header">
+        <div>
+          <h2 id="cart-drawer-title" class="brand-heading text-lg font-bold text-theme-primary">
+            Tu Bolsa IVONDI
+          </h2>
+          <p class="text-[11px] text-theme-muted">Revisa tus tallas y colores elegidos</p>
+        </div>
+        <button id="cart-close-btn" type="button" aria-label="Cerrar bolsa" class="p-2 rounded-full hover:bg-black/5 text-theme-primary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-5 py-3 bg-theme-primary border-b border-theme">
+        <p id="free-shipping-msg" class="text-xs font-medium text-theme-primary mb-1.5"></p>
+        <div class="w-full h-2 rounded-full bg-black/10 overflow-hidden">
+          <div id="free-shipping-bar" class="h-full rounded-full bg-[#4A1818] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto px-5 py-4 space-y-3.5"></div>
+
+      <div id="cart-footer" class="border-t border-theme p-5 bg-white space-y-3">
+        <div id="cart-savings-row" class="hidden items-center justify-between text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700">
+          <span>✨ Ahorro total en descuentos</span>
+          <span id="cart-savings-amount">- S/ 0.00</span>
+        </div>
+
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-theme-muted font-medium">Subtotal prendas</span>
+          <span id="cart-subtotal" class="text-lg font-bold text-theme-primary">S/ 0.00</span>
+        </div>
+
+        <p class="text-[11px] text-theme-muted">
+          El costo de delivery o agencia Shalom/Olva se calcula en el siguiente paso.
+        </p>
+
+        <button
+          id="open-checkout-btn"
+          type="button"
+          class="btn-brand w-full py-3.5 text-sm font-bold shadow-md disabled:opacity-45 disabled:cursor-not-allowed"
+        >
+          Realizar Pedido
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL DETALLE DE PRODUCTO -->
+  <div id="product-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/50 backdrop-blur-[2px]" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card relative w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-theme">
+      <button
+        id="modal-close-btn"
+        type="button"
+        aria-label="Cerrar detalle"
+        class="sticky top-3 float-right mr-3 mt-3 z-10 w-9 h-9 rounded-full bg-white/95 shadow-md flex items-center justify-center text-theme-primary hover:scale-105 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="product-modal-body" class="grid grid-cols-1 md:grid-cols-2 gap-5 p-4 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE PEDIDO RÁPIDO (ESTILO EASYSELL / PERÚ) -->
+  <div id="checkout-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-[2px]" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="modal-card relative w-full max-w-2xl max-h-[94vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-theme">
+      <div class="sticky top-0 z-10 bg-theme-header px-5 py-4 border-b border-theme flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-theme-accent">
+            COMPRA SEGURA · PERÚ
+          </span>
+          <h2 id="checkout-title" class="brand-heading text-xl font-bold text-theme-primary">
+            Finalizar Pedido Rápido
+          </h2>
+        </div>
+        <button id="checkout-close-btn" type="button" aria-label="Cerrar formulario" class="p-2 rounded-full hover:bg-black/5 text-theme-primary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="checkout-form" class="p-5 sm:p-6 space-y-5" novalidate>
+        <div class="rounded-xl bg-theme-primary p-4 border border-theme">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-theme-primary">Resumen de tu bolsa</span>
+            <span id="checkout-items-count" class="text-xs font-semibold text-theme-accent"></span>
+          </div>
+          <div id="checkout-items-preview" class="space-y-1.5 text-xs text-theme-muted max-h-32 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="customer-name" class="block text-xs font-semibold text-theme-primary mb-1">Nombre completo *</label>
+            <input id="customer-name" name="nombre" type="text" required placeholder="Ej. Valeria Mendoza" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+          </div>
+
+          <div>
+            <label for="customer-phone" class="block text-xs font-semibold text-theme-primary mb-1">Celular / WhatsApp *</label>
+            <input id="customer-phone" name="celular" type="tel" required inputmode="numeric" placeholder="Ej. 987 654 321" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+          </div>
+
+          <div>
+            <label for="customer-department" class="block text-xs font-semibold text-theme-primary mb-1">Departamento *</label>
+            <select id="customer-department" name="departamento" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme bg-white focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"></select>
+          </div>
+
+          <div>
+            <label for="customer-district" class="block text-xs font-semibold text-theme-primary mb-1">Distrito / Ciudad *</label>
+            <input id="customer-district" name="distrito" type="text" required placeholder="Ej. Miraflores / Arequipa" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-xs font-semibold text-theme-primary mb-2">Tipo de entrega *</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="cursor-pointer flex items-start gap-2.5 p-3 rounded-xl border border-theme hover:border-[#4A1818] transition has-[:checked]:border-[#4A1818] has-[:checked]:bg-[#F4B6C9]/25">
+              <input type="radio" name="tipo_entrega" value="delivery" checked class="mt-0.5 accent-[#4A1818]" />
+              <div>
+                <span class="block text-xs sm:text-sm font-bold text-theme-primary">Delivery a domicilio</span>
+                <span id="delivery-rate-hint" class="block text-[11px] text-theme-muted">Entrega directa en tu puerta</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer flex items-start gap-2.5 p-3 rounded-xl border border-theme hover:border-[#4A1818] transition has-[:checked]:border-[#4A1818] has-[:checked]:bg-[#F4B6C9]/25">
+              <input type="radio" name="tipo_entrega" value="agencia" class="mt-0.5 accent-[#4A1818]" />
+              <div>
+                <span class="block text-xs sm:text-sm font-bold text-theme-primary">Agencia Shalom / Olva</span>
+                <span id="agency-rate-hint" class="block text-[11px] text-theme-muted">Recojo en agencia de tu ciudad</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label id="address-label" for="customer-address" class="block text-xs font-semibold text-theme-primary mb-1">Dirección exacta y referencia *</label>
+          <input id="customer-address" name="direccion" type="text" required placeholder="Av. / Jr. / Calle, número, dpto y referencia..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+        </div>
+
+        <div>
+          <span class="block text-xs font-semibold text-theme-primary mb-2">Método de pago *</span>
+          <div id="payment-methods-container" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          <p id="cod-warning" class="hidden mt-2 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
+            Para envíos a provincia, el pago se realiza previo al despacho vía Yape, Plin o transferencia.
+          </p>
+        </div>
+
+        <p id="checkout-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+
+        <div class="rounded-xl border border-theme bg-theme-primary/60 p-4 space-y-2 text-sm">
+          <div class="flex justify-between text-theme-muted">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">S/ 0.00</span>
+          </div>
+          <div id="summary-savings-row" class="hidden justify-between text-emerald-700 font-medium">
+            <span>Ahorro en ofertas</span>
+            <span id="summary-savings">- S/ 0.00</span>
+          </div>
+          <div class="flex justify-between text-theme-muted">
+            <span>Envío (<span id="summary-shipping-label">Delivery</span>)</span>
+            <span id="summary-shipping" class="font-semibold">S/ 0.00</span>
+          </div>
+          <div class="pt-2 border-t border-theme flex justify-between items-center text-base font-bold text-theme-primary">
+            <span>Total a pagar</span>
+            <span id="summary-total" class="text-xl">S/ 0.00</span>
+          </div>
+        </div>
+
+        <button id="submit-order-btn" type="submit" class="btn-brand w-full py-3.5 text-sm sm:text-base font-bold flex items-center justify-center gap-2 shadow-lg">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.88.52 3.65 1.43 5.16L2 22l4.98-1.39A9.96 9.96 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2Zm5.83 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.43-.13-.98-.32-1.69-.62-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.32 2.4 1.47.3.15.48.13.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38Z" />
+          </svg>
+          <span>Confirmar pedido por WhatsApp</span>
+        </button>
+
+        <div id="checkout-success-box" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-3 text-xs sm:text-sm text-emerald-900">
+          <p class="font-bold">¡Tu pedido está listo para enviarse!</p>
+          <p>Si WhatsApp no se abrió automáticamente, usa el botón directo o copia el resumen:</p>
+          <div class="flex flex-wrap gap-2">
+            <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition">
+              Abrir WhatsApp ahora
+            </a>
+            <button id="copy-order-btn" type="button" class="px-4 py-2 rounded-full bg-white border border-emerald-300 font-semibold text-emerald-800 hover:bg-emerald-100 transition">
+              Copiar resumen
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-full bg-[#241212] text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Prenda agregada a tu bolsa</span>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on('init', (user) => {
+        if (!user) {
+          window.netlifyIdentity.on('login', () => {
+            document.location.href = 'admin/';
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>

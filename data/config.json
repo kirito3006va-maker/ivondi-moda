@@ -1,0 +1,61 @@
+{
+  "tienda": {
+    "nombre": "IVONDI — Moda Femenina",
+    "moneda": "PEN",
+    "simbolo_moneda": "S/",
+    "whatsapp": "51999999999",
+    "whatsapp_display": "+51 999 999 999",
+    "correo_contacto": "contacto@ivondi.pe",
+    "horario_atencion": "Lun a Sáb · 9:00 a.m. - 8:00 p.m."
+  },
+  "redes_sociales": {
+    "instagram": "https://instagram.com/ivondi.moda",
+    "tiktok": "https://tiktok.com/@ivondi.moda",
+    "facebook": "https://facebook.com/ivondi.moda"
+  },
+  "anuncios": [
+    "IVONDI Moda Femenina · Calce peruano real en tallas 28, 30, 32 y S-L",
+    "Envíos a todo el Perú · Lima y Provincias vía Shalom u Olva Courier",
+    "Paga seguro con Yape, Plin, Transferencia o Contraentrega en Lima",
+    "Envío GRATIS en pedidos desde S/ 180 en toda la tienda"
+  ],
+  "envios": {
+    "monto_envio_gratis": 180,
+    "tarifas": {
+      "delivery_lima": 10,
+      "agencia_lima": 8,
+      "delivery_provincia": 18,
+      "agencia_provincia": 12
+    },
+    "tiempos": {
+      "delivery_lima": "24 a 48 horas hábiles",
+      "agencia_lima": "24 horas hábiles (recojo en agencia)",
+      "delivery_provincia": "2 a 4 días hábiles",
+      "agencia_provincia": "2 a 3 días hábiles vía Shalom / Olva"
+    }
+  },
+  "metodos_pago": [
+    {
+      "id": "Yape / Plin",
+      "nombre": "Yape / Plin",
+      "detalle": "Confirmación inmediata por WhatsApp"
+    },
+    {
+      "id": "Transferencia Bancaria",
+      "nombre": "Transferencia Bancaria (BCP / Interbank / BBVA)",
+      "detalle": "Sin comisiones adicionales"
+    },
+    {
+      "id": "Contraentrega",
+      "nombre": "Contraentrega (Solo Lima Metropolitana y Callao)",
+      "detalle": "Pagas al recibir tu pedido en efectivo o Yape"
+    }
+  ],
+  "banner": {
+    "etiqueta": "NUEVA COLECCIÓN · MODA FEMENINA",
+    "titulo": "Pantalones & Jeans que realzan tu silueta",
+    "subtitulo": "Calce perfecto en tallas 28, 30 y 32. Telas stretch premium, tiros altos y diseños versátiles para todos tus días.",
+    "cta_texto": "Explorar Colección",
+    "destacado_texto": "Hasta 25% OFF en temporada"
+  }
+}

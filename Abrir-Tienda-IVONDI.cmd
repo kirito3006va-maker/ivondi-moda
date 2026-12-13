@@ -1,0 +1,5 @@
+@echo off
+cd /d "%~dp0"
+echo Iniciando tienda IVONDI Moda Femenina en http://localhost:3001 ...
+start "" "http://localhost:3001"
+node -e "const http=require('http'),fs=require('fs'),path=require('path'),m={'.html':'text/html;charset=utf-8','.css':'text/css;charset=utf-8','.js':'application/javascript;charset=utf-8','.json':'application/json;charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.yml':'text/yaml;charset=utf-8'},r=process.cwd();http.createServer((q,s)=>{let u=(q.url||'/').split('?')[0],f=path.join(r,u==='/'?'index.html':decodeURIComponent(u));if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!f.startsWith(r)||!fs.existsSync(f)){s.writeHead(404);return s.end('Not found');}s.writeHead(200,{'Content-Type':m[path.extname(f).toLowerCase()]||'application/octet-stream'});fs.createReadStream(f).pipe(s);}).listen(3001,'127.0.0.1',()=>console.log('IVONDI activa en http://localhost:3001 (cierra esta ventana para detenerla)'));"
