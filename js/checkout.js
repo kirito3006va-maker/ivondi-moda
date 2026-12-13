@@ -131,11 +131,14 @@ export function buildWhatsAppOrderMessage(orderPayload, config) {
 }
 
 export function processCheckoutOrder(orderPayload, config) {
-  const rawPhone = String(config?.tienda?.whatsapp || '51999999999').replace(/\D/g, '');
+  const rawPhone = String(config?.tienda?.whatsapp || '51989634384').replace(/\D/g, '');
   const messageText = buildWhatsAppOrderMessage(orderPayload, config);
   const whatsappUrl = `https://wa.me/${rawPhone}?text=${encodeURIComponent(messageText)}`;
 
-  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  const win = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  if (!win) {
+    window.location.href = whatsappUrl;
+  }
 
   return {
     channel: 'whatsapp',

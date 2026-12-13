@@ -13,7 +13,7 @@ import {
  */
 
 const CART_STORAGE_KEY = 'ivondi_moda_cart_v1';
-const CATEGORIES = ['Todo', 'Pantalones', 'Jeans', 'Polos y Tops', 'Casacas', 'Conjuntos'];
+const CATEGORIES = ['Todo', 'Wide Leg', 'Flare', 'Straight'];
 
 const state = {
   config: null,
@@ -66,6 +66,28 @@ function getDiscountPercent(product) {
   return 0;
 }
 
+function getAvailableSizes(product) {
+  if (Array.isArray(product.stock_tallas) && product.stock_tallas.length > 0) {
+    return product.stock_tallas
+      .filter((s) => Number(s.stock) > 0)
+      .map((s) => String(s.talla));
+  }
+  return (product.tallas || []).map(String);
+}
+
+function getSizeStock(product, size) {
+  if (!Array.isArray(product?.stock_tallas)) return null;
+  const entry = product.stock_tallas.find((s) => String(s.talla) === String(size));
+  return entry !== undefined ? Number(entry.stock) : null;
+}
+
+function formatStockMessage(size, stock) {
+  if (stock === null || !Number.isFinite(stock)) return '';
+  if (stock <= 0) return `Talla ${size} agotada`;
+  if (stock === 1) return `¡Última unidad en talla ${size}!`;
+  return `Disponibles en talla ${size}: ${stock}`;
+}
+
 function getSymbol() {
   return state.config?.tienda?.simbolo_moneda || 'S/';
 }
@@ -82,11 +104,11 @@ function showToast(message) {
   showToast._timer = setTimeout(() => {
     toast.classList.add('opacity-0', 'translate-y-3');
     toast.classList.remove('opacity-100', 'translate-y-0');
-  }, 2500);
+  }, 2600);
 }
 
 /* ============================================================================
-   Carrito (localStorage)
+   Carrito (localStorage) con control de stock por talla
    ============================================================================ */
 function loadCart() {
   try {
@@ -112,21 +134,37 @@ function makeCartKey({ id, color, talla }) {
 }
 
 function addToCart(product, { color, size, qty = 1 }) {
-  if (!product.en_stock) {
+  const availSizes = getAvailableSizes(product);
+  if (!product.en_stock || availSizes.length === 0) {
     showToast('Esta prenda está agotada temporalmente');
     return;
   }
 
   const chosenColor = color || product.colores?.[0]?.nombre || 'Estándar';
-  const chosenSize = size || product.tallas?.[0] || 'Única';
+  const chosenSize = size && availSizes.includes(String(size)) ? String(size) : availSizes[0];
+  const maxStock = getSizeStock(product, chosenSize);
   const key = makeCartKey({ id: product.id, color: chosenColor, talla: chosenSize });
 
   const existing = state.cart.find((item) => item.key === key);
+  const currentQty = existing ? existing.cantidad : 0;
+  let nextQty = currentQty + qty;
+
+  if (maxStock !== null && nextQty > maxStock) {
+    nextQty = maxStock;
+    if (currentQty >= maxStock) {
+      showToast(`Solo quedan ${maxStock} disponible(s) en talla ${chosenSize}`);
+      return;
+    }
+    showToast(`Ajustado al máximo disponible (${maxStock}) en talla ${chosenSize}`);
+  } else {
+    showToast(`Agregado: ${product.nombre} (Talla ${chosenSize})`);
+  }
+
   const effectivePrice = getEffectivePrice(product);
   const regularPrice = Number(product.precio_regular) || effectivePrice;
 
   if (existing) {
-    existing.cantidad += qty;
+    existing.cantidad = nextQty;
   } else {
     state.cart.push({
       key,
@@ -138,19 +176,28 @@ function addToCart(product, { color, size, qty = 1 }) {
       talla: chosenSize,
       precio_regular: regularPrice,
       precio_efectivo: effectivePrice,
-      cantidad: qty
+      cantidad: nextQty
     });
   }
 
   saveCart();
   renderCart();
-  showToast(`Agregado: ${product.nombre}`);
 }
 
 function updateCartItemQty(key, delta) {
   const item = state.cart.find((i) => i.key === key);
   if (!item) return;
-  item.cantidad += delta;
+
+  const product = state.products.find((p) => p.id === item.id);
+  const maxStock = product ? getSizeStock(product, item.talla) : null;
+  const nextQty = item.cantidad + delta;
+
+  if (delta > 0 && maxStock !== null && nextQty > maxStock) {
+    showToast(`Solo quedan ${maxStock} disponible(s) en talla ${item.talla}`);
+    return;
+  }
+
+  item.cantidad = nextQty;
   if (item.cantidad <= 0) {
     state.cart = state.cart.filter((i) => i.key !== key);
   }
@@ -205,11 +252,20 @@ async function loadStoreData() {
     if (Array.isArray(p.imagenes)) {
       p.imagenes = p.imagenes.map(normalizeAssetPath);
     }
+    const availSizes = getAvailableSizes(p);
     state.cardSelections[p.id] = {
       color: p.colores?.[0]?.nombre || 'Estándar',
-      size: p.tallas?.[0] || 'Única'
+      size: availSizes[0] || p.tallas?.[0] || 'Única'
     };
   });
+
+  // Limpiar de localStorage productos que ya no existen en el catálogo actual
+  const validIds = new Set(state.products.map((p) => p.id));
+  const cleanedCart = state.cart.filter((item) => validIds.has(item.id));
+  if (cleanedCart.length !== state.cart.length) {
+    state.cart = cleanedCart;
+    saveCart();
+  }
 }
 
 /* ============================================================================
@@ -251,9 +307,12 @@ function renderFooterInfo() {
   }
 
   const socialsEl = document.getElementById('footer-socials');
-  if (socialsEl && cfg?.redes_sociales) {
-    const r = cfg.redes_sociales;
+  if (socialsEl) {
+    const rawWa = String(cfg?.tienda?.whatsapp || '51989634384').replace(/\D/g, '');
+    const displayWa = cfg?.tienda?.whatsapp_display || '+51 989 634 384';
+    const r = cfg?.redes_sociales || {};
     const links = [
+      { label: `WhatsApp Pedidos: ${displayWa}`, url: `https://wa.me/${rawWa}` },
       { label: 'Instagram IVONDI', url: r.instagram },
       { label: 'TikTok IVONDI', url: r.tiktok },
       { label: 'Facebook IVONDI', url: r.facebook }
@@ -307,9 +366,15 @@ function renderFilters() {
     });
   }
 
-  const sizeSet = new Set(['Todas']);
-  state.products.forEach((p) => (p.tallas || []).forEach((t) => sizeSet.add(t)));
-  const sizes = Array.from(sizeSet);
+  const sizeSet = new Set();
+  state.products.forEach((p) => getAvailableSizes(p).forEach((t) => sizeSet.add(t)));
+  const sortedSizes = Array.from(sizeSet).sort((a, b) => {
+    const na = Number(a);
+    const nb = Number(b);
+    if (!Number.isNaN(na) && !Number.isNaN(nb)) return na - nb;
+    return a.localeCompare(b);
+  });
+  const sizes = ['Todas', ...sortedSizes];
 
   const sizeBar = document.getElementById('size-filter-bar');
   const sizeContainer = document.getElementById('size-filters');
@@ -353,14 +418,14 @@ function getFilteredProducts() {
   }
 
   if (state.activeSize !== 'Todas') {
-    list = list.filter((p) => Array.isArray(p.tallas) && p.tallas.includes(state.activeSize));
+    list = list.filter((p) => getAvailableSizes(p).includes(state.activeSize));
   }
 
   if (q) {
     list = list.filter((p) => {
       const colorNames = (p.colores || []).map((c) => c.nombre).join(' ');
-      const tallaNames = (p.tallas || []).join(' ');
-      const haystack = `${p.nombre} ${p.categoria} ${p.descripcion} ${colorNames} ${tallaNames}`.toLowerCase();
+      const tallaNames = getAvailableSizes(p).join(' ');
+      const haystack = `${p.nombre} ${p.categoria} ${p.material || ''} ${p.descripcion} ${colorNames} ${tallaNames}`.toLowerCase();
       return haystack.includes(q);
     });
   }
@@ -383,12 +448,16 @@ function buildProductCardHtml(product, idx = 0) {
   const effective = getEffectivePrice(product);
   const regular = Number(product.precio_regular) || effective;
   const discountPct = getDiscountPercent(product);
+  const availSizes = getAvailableSizes(product);
   const selection = state.cardSelections[product.id] || {
     color: product.colores?.[0]?.nombre || 'Estándar',
-    size: product.tallas?.[0] || 'Única'
+    size: availSizes[0] || product.tallas?.[0] || 'Única'
   };
   const colors = product.colores || [];
-  const sizes = product.tallas || [];
+  const selectedStock = getSizeStock(product, selection.size);
+  const stockText = formatStockMessage(selection.size, selectedStock);
+  const inStock = Boolean(product.en_stock) && availSizes.length > 0;
+  const photoCount = product.imagenes?.length || 1;
 
   return `
     <article
@@ -396,12 +465,12 @@ function buildProductCardHtml(product, idx = 0) {
       style="animation-delay: ${Math.min(idx * 45, 240)}ms"
       data-product-id="${escapeHtml(product.id)}"
     >
-      <div class="product-image-wrap relative aspect-[3/4] overflow-hidden cursor-pointer" data-open-modal="${escapeHtml(product.id)}">
+      <div class="product-image-wrap relative aspect-[4/5] overflow-hidden cursor-pointer" data-open-modal="${escapeHtml(product.id)}">
         <img
           src="${escapeHtml(normalizeAssetPath(product.imagenes?.[0] || ''))}"
           alt="${escapeHtml(product.nombre)}"
           loading="lazy"
-          class="product-image-main w-full h-full object-cover"
+          class="product-image-main w-full h-full object-contain p-1.5"
         />
 
         ${discountPct > 0 ? `
@@ -410,7 +479,13 @@ function buildProductCardHtml(product, idx = 0) {
           </span>
         ` : ''}
 
-        ${!product.en_stock ? `
+        ${photoCount > 1 ? `
+          <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#FAF0EE]/95 text-[#4A1818] border border-[#4A1818]/15">
+            ${photoCount} fotos
+          </span>
+        ` : ''}
+
+        ${!inStock ? `
           <div class="absolute inset-0 bg-black/45 backdrop-blur-[1px] flex items-center justify-center">
             <span class="px-3.5 py-1.5 rounded-full bg-white text-stone-900 text-xs font-bold uppercase tracking-wider shadow">Agotado</span>
           </div>
@@ -419,8 +494,8 @@ function buildProductCardHtml(product, idx = 0) {
         <button
           type="button"
           data-open-modal="${escapeHtml(product.id)}"
-          aria-label="Vista rápida de ${escapeHtml(product.nombre)}"
-          class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 text-theme-primary shadow-sm flex items-center justify-center hover:scale-105 transition"
+          aria-label="Ver ${photoCount} fotos de ${escapeHtml(product.nombre)}"
+          class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 text-theme-primary border border-theme shadow-sm flex items-center justify-center hover:scale-105 transition"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -430,7 +505,7 @@ function buildProductCardHtml(product, idx = 0) {
       </div>
 
       <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-2.5">
-        <div class="space-y-1.5">
+        <div class="space-y-1">
           <div class="flex items-center justify-between gap-1">
             <span class="text-[10px] font-bold uppercase tracking-wider text-theme-muted">
               ${escapeHtml(product.categoria)}
@@ -445,6 +520,10 @@ function buildProductCardHtml(product, idx = 0) {
             ${escapeHtml(product.nombre)}
           </h3>
 
+          ${product.material ? `
+            <p class="text-[11px] text-theme-muted truncate">${escapeHtml(product.material)}</p>
+          ` : ''}
+
           <div class="flex items-baseline gap-2 pt-0.5">
             <span class="text-base sm:text-lg font-extrabold text-theme-primary">
               ${formatCurrency(effective, symbol)}
@@ -453,7 +532,7 @@ function buildProductCardHtml(product, idx = 0) {
           </div>
         </div>
 
-        <div class="space-y-2 pt-1 border-t border-theme">
+        <div class="space-y-2 pt-1.5 border-t border-theme">
           ${colors.length > 0 ? `
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 flex-wrap">
@@ -472,28 +551,35 @@ function buildProductCardHtml(product, idx = 0) {
                   `;
                 }).join('')}
               </div>
-              <span class="text-[11px] text-theme-muted truncate max-w-[100px]" data-color-label="${escapeHtml(product.id)}">
+              <span class="text-[11px] text-theme-muted truncate max-w-[110px]" data-color-label="${escapeHtml(product.id)}">
                 ${escapeHtml(selection.color)}
               </span>
             </div>
           ` : ''}
 
-          ${sizes.length > 0 ? `
-            <div class="flex items-center gap-1 flex-wrap">
-              <span class="text-[10px] font-semibold text-theme-muted mr-0.5">Talla:</span>
-              ${sizes.map((sz) => {
-                const isSel = selection.size === sz;
-                return `
-                  <button
-                    type="button"
-                    data-card-size="${escapeHtml(sz)}"
-                    data-prod-id="${escapeHtml(product.id)}"
-                    class="size-pill px-2 py-0.5 rounded-md text-[11px] font-semibold ${isSel ? 'is-selected' : ''}"
-                  >
-                    ${escapeHtml(sz)}
-                  </button>
-                `;
-              }).join('')}
+          ${availSizes.length > 0 ? `
+            <div class="space-y-1">
+              <div class="flex items-center gap-1 flex-wrap">
+                <span class="text-[10px] font-semibold text-theme-muted mr-0.5">Talla:</span>
+                ${availSizes.map((sz) => {
+                  const isSel = selection.size === sz;
+                  return `
+                    <button
+                      type="button"
+                      data-card-size="${escapeHtml(sz)}"
+                      data-prod-id="${escapeHtml(product.id)}"
+                      class="size-pill px-2 py-0.5 rounded-md text-[11px] font-semibold ${isSel ? 'is-selected' : ''}"
+                    >
+                      ${escapeHtml(sz)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${stockText ? `
+                <p data-stock-label="${escapeHtml(product.id)}" class="text-[10px] font-semibold ${selectedStock === 1 ? 'text-[#D61100]' : 'text-theme-muted'}">
+                  ${escapeHtml(stockText)}
+                </p>
+              ` : ''}
             </div>
           ` : ''}
         </div>
@@ -502,10 +588,10 @@ function buildProductCardHtml(product, idx = 0) {
           <button
             type="button"
             data-quick-add="${escapeHtml(product.id)}"
-            ${!product.en_stock ? 'disabled' : ''}
+            ${!inStock ? 'disabled' : ''}
             class="btn-brand flex-1 py-2 sm:py-2.5 px-3 text-xs sm:text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            ${product.en_stock ? 'Agregar' : 'Agotado'}
+            ${inStock ? 'Agregar' : 'Agotado'}
           </button>
           <button
             type="button"
@@ -548,6 +634,15 @@ function attachCardInteractions(container) {
       const card = btn.closest('[data-product-id]');
       card?.querySelectorAll('[data-card-size]').forEach((s) => s.classList.remove('is-selected'));
       btn.classList.add('is-selected');
+
+      const product = state.products.find((p) => p.id === prodId);
+      const stockLbl = card?.querySelector(`[data-stock-label="${CSS.escape(prodId)}"]`);
+      if (product && stockLbl) {
+        const stock = getSizeStock(product, sizeVal);
+        stockLbl.textContent = formatStockMessage(sizeVal, stock);
+        stockLbl.classList.toggle('text-[#D61100]', stock === 1);
+        stockLbl.classList.toggle('text-theme-muted', stock !== 1);
+      }
     });
   });
 
@@ -607,10 +702,11 @@ function openProductModal(productId) {
   const product = state.products.find((p) => p.id === productId);
   if (!product) return;
 
+  const availSizes = getAvailableSizes(product);
   const sel = state.cardSelections[product.id] || {};
   state.modalProduct = product;
   state.modalSelectedColor = sel.color || product.colores?.[0]?.nombre || 'Estándar';
-  state.modalSelectedSize = sel.size || product.tallas?.[0] || 'Única';
+  state.modalSelectedSize = sel.size && availSizes.includes(String(sel.size)) ? String(sel.size) : (availSizes[0] || product.tallas?.[0] || 'Única');
   state.modalQty = 1;
 
   const modal = document.getElementById('product-modal');
@@ -622,18 +718,20 @@ function openProductModal(productId) {
   const regular = Number(product.precio_regular) || effective;
   const discountPct = getDiscountPercent(product);
   const images = (product.imagenes?.length ? product.imagenes : ['assets/img/logo-ivondi.jpeg']).map(normalizeAssetPath);
+  const inStock = Boolean(product.en_stock) && availSizes.length > 0;
+  const initialStock = getSizeStock(product, state.modalSelectedSize);
 
   body.innerHTML = `
     <div class="space-y-3">
-      <div class="relative rounded-2xl overflow-hidden bg-theme-primary border border-theme aspect-[3/4]">
-        <img id="modal-main-img" src="${escapeHtml(images[0])}" alt="${escapeHtml(product.nombre)}" class="w-full h-full object-cover" />
+      <div class="relative rounded-2xl overflow-hidden bg-white border border-theme aspect-[3/4]">
+        <img id="modal-main-img" src="${escapeHtml(images[0])}" alt="${escapeHtml(product.nombre)}" class="w-full h-full object-contain p-2 bg-white" />
         ${discountPct > 0 ? `<span class="badge-discount absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold shadow">-${discountPct}% OFF</span>` : ''}
       </div>
       ${images.length > 1 ? `
-        <div class="flex gap-2 overflow-x-auto">
+        <div class="flex gap-2 overflow-x-auto pb-1">
           ${images.map((imgUrl, i) => `
-            <button type="button" data-thumb-src="${escapeHtml(imgUrl)}" class="w-16 h-16 rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-[#4A1818]' : 'border-transparent'} shrink-0">
-              <img src="${escapeHtml(imgUrl)}" alt="Vista ${i + 1}" class="w-full h-full object-cover" />
+            <button type="button" data-thumb-src="${escapeHtml(imgUrl)}" class="w-16 h-20 rounded-xl overflow-hidden border-2 bg-white p-0.5 ${i === 0 ? 'border-[#4A1818]' : 'border-transparent'} shrink-0 transition">
+              <img src="${escapeHtml(imgUrl)}" alt="Vista ${i + 1}" class="w-full h-full object-contain" />
             </button>
           `).join('')}
         </div>
@@ -658,6 +756,12 @@ function openProductModal(productId) {
           ${discountPct > 0 ? `<span class="text-sm text-theme-muted line-through">${formatCurrency(regular, symbol)}</span>` : ''}
         </div>
 
+        ${product.material ? `
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#FAF0EE] text-xs font-semibold text-[#4A1818]">
+            <span>Material: ${escapeHtml(product.material)}</span>
+          </div>
+        ` : ''}
+
         <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
           ${escapeHtml(product.descripcion)}
         </p>
@@ -681,19 +785,28 @@ function openProductModal(productId) {
           </div>
         ` : ''}
 
-        ${product.tallas?.length ? `
+        ${availSizes.length ? `
           <div class="pt-1">
-            <p class="text-xs font-semibold text-theme-primary mb-2">Talla:</p>
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-semibold text-theme-primary">Talla disponible:</p>
+              <span id="modal-stock-status" class="text-xs font-semibold ${initialStock === 1 ? 'text-[#D61100]' : 'text-theme-muted'}">
+                ${escapeHtml(formatStockMessage(state.modalSelectedSize, initialStock))}
+              </span>
+            </div>
             <div class="flex flex-wrap gap-2">
-              ${product.tallas.map((sz) => `
-                <button
-                  type="button"
-                  data-modal-size="${escapeHtml(sz)}"
-                  class="size-pill px-3.5 py-1.5 rounded-lg text-xs font-bold ${state.modalSelectedSize === sz ? 'is-selected' : ''}"
-                >
-                  ${escapeHtml(sz)}
-                </button>
-              `).join('')}
+              ${availSizes.map((sz) => {
+                const st = getSizeStock(product, sz);
+                const suffix = st !== null ? ` (${st})` : '';
+                return `
+                  <button
+                    type="button"
+                    data-modal-size="${escapeHtml(sz)}"
+                    class="size-pill px-3.5 py-1.5 rounded-lg text-xs font-bold ${state.modalSelectedSize === sz ? 'is-selected' : ''}"
+                  >
+                    ${escapeHtml(sz)}${escapeHtml(suffix)}
+                  </button>
+                `;
+              }).join('')}
             </div>
           </div>
         ` : ''}
@@ -709,10 +822,10 @@ function openProductModal(productId) {
         <button
           id="modal-add-btn"
           type="button"
-          ${!product.en_stock ? 'disabled' : ''}
+          ${!inStock ? 'disabled' : ''}
           class="btn-brand flex-1 py-3 px-5 text-sm font-bold shadow-md disabled:opacity-45"
         >
-          ${product.en_stock ? 'Agregar a mi bolsa' : 'Prenda agotada'}
+          ${inStock ? 'Agregar a mi bolsa' : 'Prenda agotada'}
         </button>
       </div>
     </div>
@@ -722,6 +835,12 @@ function openProductModal(productId) {
     btn.addEventListener('click', () => {
       const mainImg = document.getElementById('modal-main-img');
       if (mainImg) mainImg.src = btn.dataset.thumbSrc;
+      body.querySelectorAll('[data-thumb-src]').forEach((b) => {
+        b.classList.remove('border-[#4A1818]');
+        b.classList.add('border-transparent');
+      });
+      btn.classList.remove('border-transparent');
+      btn.classList.add('border-[#4A1818]');
     });
   });
 
@@ -740,6 +859,18 @@ function openProductModal(productId) {
       state.modalSelectedSize = btn.dataset.modalSize;
       body.querySelectorAll('[data-modal-size]').forEach((b) => b.classList.remove('is-selected'));
       btn.classList.add('is-selected');
+
+      const st = getSizeStock(product, state.modalSelectedSize);
+      const stEl = document.getElementById('modal-stock-status');
+      if (stEl) {
+        stEl.textContent = formatStockMessage(state.modalSelectedSize, st);
+        stEl.classList.toggle('text-[#D61100]', st === 1);
+        stEl.classList.toggle('text-theme-muted', st !== 1);
+      }
+      if (st !== null && state.modalQty > st) {
+        state.modalQty = Math.max(1, st);
+        document.getElementById('modal-qty-value').textContent = String(state.modalQty);
+      }
     });
   });
 
@@ -751,6 +882,11 @@ function openProductModal(productId) {
   });
 
   document.getElementById('modal-qty-plus')?.addEventListener('click', () => {
+    const maxStock = getSizeStock(product, state.modalSelectedSize);
+    if (maxStock !== null && state.modalQty >= maxStock) {
+      showToast(`Solo quedan ${maxStock} disponible(s) en talla ${state.modalSelectedSize}`);
+      return;
+    }
     state.modalQty += 1;
     document.getElementById('modal-qty-value').textContent = String(state.modalQty);
   });
@@ -854,7 +990,7 @@ function renderCart() {
         <div class="w-14 h-14 mx-auto rounded-full bg-theme-primary flex items-center justify-center text-2xl">🛍️</div>
         <p class="brand-heading text-lg font-bold text-theme-primary">Tu bolsa está vacía</p>
         <p class="text-xs text-theme-muted max-w-xs mx-auto">
-          Explora los jeans, pantalones y conjuntos de IVONDI para empezar tu pedido.
+          Explora nuestros modelos Wide Leg, Flare y Straight para empezar tu pedido.
         </p>
       </div>
     `;
@@ -871,7 +1007,7 @@ function renderCart() {
           <img
             src="${escapeHtml(normalizeAssetPath(item.imagen))}"
             alt="${escapeHtml(item.nombre)}"
-            class="w-16 h-20 sm:w-20 sm:h-24 object-cover rounded-lg shrink-0 bg-theme-primary"
+            class="w-16 h-20 sm:w-20 sm:h-24 object-contain rounded-lg shrink-0 bg-white border border-theme p-0.5"
           />
           <div class="flex-1 min-w-0 flex flex-col justify-between">
             <div>

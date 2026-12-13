@@ -1,114 +1,245 @@
 {
   "productos": [
     {
-      "id": "ivondi-jean-mom-01",
-      "nombre": "Jean Mom Fit Tiro Alto Vintage",
-      "categoria": "Jeans",
-      "precio_regular": 139.9,
-      "precio_oferta": 109.9,
-      "imagenes": [
-        "assets/img/products/ivondi-jean-mom.jpg"
-      ],
-      "tallas": ["28", "30", "32"],
-      "colores": [
-        { "nombre": "Azul Vintage", "hex": "#4E6E91" },
-        { "nombre": "Celeste Hielo", "hex": "#9BB8D3" },
-        { "nombre": "Negro Lavado", "hex": "#2D2E32" }
-      ],
-      "descripcion": "Jean mom fit de tiro ultra alto que estiliza la cintura sin ajustar de más. Denim rígido suave al tacto con 2% elastano para máxima comodidad diaria.",
-      "en_stock": true,
-      "destacado": true
-    },
-    {
-      "id": "ivondi-pantalon-palazzo-02",
-      "nombre": "Pantalón Palazzo Sastrero Pinzas",
-      "categoria": "Pantalones",
-      "precio_regular": 129.9,
-      "precio_oferta": 99.9,
-      "imagenes": [
-        "assets/img/products/ivondi-palazzo.jpg"
-      ],
-      "tallas": ["28", "30", "32"],
-      "colores": [
-        { "nombre": "Beige Arena", "hex": "#D8C5B0" },
-        { "nombre": "Negro Clásico", "hex": "#1F1F21" },
-        { "nombre": "Borgoña", "hex": "#4A1818" }
-      ],
-      "descripcion": "Pantalón palazzo de caída fluida con pinzas delanteras y pretina anatómica. Ideal para oficina, eventos o looks casual chic con zapatillas o tacos.",
-      "en_stock": true,
-      "destacado": true
-    },
-    {
-      "id": "ivondi-jean-cargo-03",
-      "nombre": "Jean Wide Leg Cargo Urbano",
-      "categoria": "Jeans",
-      "precio_regular": 149.9,
+      "id": "01-modelo-keyla-plomo",
+      "nombre": "Jean Modelo Keyla — Plomo",
+      "categoria": "Wide Leg",
+      "precio_regular": 99.9,
       "precio_oferta": null,
       "imagenes": [
-        "assets/img/products/ivondi-jean-cargo.jpg"
+        "assets/img/products/01-keyla-plomo-2.jpg",
+        "assets/img/products/01-keyla-plomo-1.jpg",
+        "assets/img/products/01-keyla-plomo-3.jpg"
       ],
-      "tallas": ["28", "30", "32"],
+      "tallas": ["28", "32", "34"],
+      "stock_tallas": [
+        { "talla": "28", "stock": 5 },
+        { "talla": "32", "stock": 3 },
+        { "talla": "34", "stock": 1 }
+      ],
       "colores": [
-        { "nombre": "Denim Medio", "hex": "#5C7899" },
-        { "nombre": "Gris Carbón", "hex": "#4B4E53" }
+        { "nombre": "Plomo", "hex": "#6E7278" }
       ],
-      "descripcion": "Corte wide leg amplio y alargador con bolsillos utilitarios laterales funcionales. Costuras reforzadas y lavado artesanal.",
+      "material": "98% algodón, 2% spandex",
+      "descripcion": "Jean Modelo Keyla en color plomo de corte Wide Leg, confeccionado en 98% algodón y 2% spandex para brindar estructura, comodidad y un calce favorecedor.",
       "en_stock": true,
       "destacado": true
     },
     {
-      "id": "ivondi-top-corset-04",
-      "nombre": "Top Corset Rib Manga Corta",
-      "categoria": "Polos y Tops",
-      "precio_regular": 69.9,
-      "precio_oferta": 54.9,
+      "id": "02-modelo-keyla-azul",
+      "nombre": "Jean Modelo Keyla — Azul",
+      "categoria": "Wide Leg",
+      "precio_regular": 99.9,
+      "precio_oferta": null,
       "imagenes": [
-        "assets/img/products/ivondi-top-rib.jpg"
+        "assets/img/products/02-keyla-azul-2.jpg",
+        "assets/img/products/02-keyla-azul-1.jpg",
+        "assets/img/products/02-keyla-azul-3.jpg"
       ],
-      "tallas": ["S", "M", "L"],
+      "tallas": ["28", "32", "34"],
+      "stock_tallas": [
+        { "talla": "28", "stock": 6 },
+        { "talla": "32", "stock": 10 },
+        { "talla": "34", "stock": 5 }
+      ],
       "colores": [
-        { "nombre": "Rosa Mariposa", "hex": "#F4B6C9" },
-        { "nombre": "Marfil", "hex": "#FBF7F2" },
-        { "nombre": "Chocolate", "hex": "#4A1818" }
+        { "nombre": "Azul", "hex": "#2F5586" }
       ],
-      "descripcion": "Top entallado en tela rib algodón peruano de alto gramaje con corte frontal estilizador. No trasluce y combina perfecto con jeans de tiro alto.",
+      "material": "98% algodón, 2% spandex",
+      "descripcion": "Jean Modelo Keyla en color azul clásico de corte Wide Leg, elaborado en 98% algodón y 2% spandex con caída amplia y pretina estilizada.",
+      "en_stock": true,
+      "destacado": true
+    },
+    {
+      "id": "03-modelo-narda-celeste",
+      "nombre": "Jean Modelo Narda — Celeste",
+      "categoria": "Straight",
+      "precio_regular": 99.9,
+      "precio_oferta": null,
+      "imagenes": [
+        "assets/img/products/03-narda-celeste-3.jpg",
+        "assets/img/products/03-narda-celeste-2.jpg",
+        "assets/img/products/03-narda-celeste-1.jpg"
+      ],
+      "tallas": ["26", "32", "34"],
+      "stock_tallas": [
+        { "talla": "26", "stock": 1 },
+        { "talla": "32", "stock": 6 },
+        { "talla": "34", "stock": 4 }
+      ],
+      "colores": [
+        { "nombre": "Celeste", "hex": "#8AB4D8" }
+      ],
+      "material": "",
+      "descripcion": "Jean Modelo Narda en tono celeste de corte Straight (pierna recta), versátil y atemporal para looks casuales o de oficina.",
+      "en_stock": true,
+      "destacado": true
+    },
+    {
+      "id": "04-modelo-shantall-celeste",
+      "nombre": "Jean Modelo Shantall — Celeste",
+      "categoria": "Wide Leg",
+      "precio_regular": 99.9,
+      "precio_oferta": null,
+      "imagenes": [
+        "assets/img/products/04-shantall-celeste-2.jpg",
+        "assets/img/products/04-shantall-celeste-1.jpg",
+        "assets/img/products/04-shantall-celeste-3.jpg"
+      ],
+      "tallas": ["26", "34"],
+      "stock_tallas": [
+        { "talla": "26", "stock": 1 },
+        { "talla": "34", "stock": 1 }
+      ],
+      "colores": [
+        { "nombre": "Celeste", "hex": "#8AB4D8" }
+      ],
+      "material": "",
+      "descripcion": "Jean Modelo Shantall en color celeste de silueta Wide Leg, con tiro alto favorecedor y caída fluida que alarga las piernas.",
       "en_stock": true,
       "destacado": false
     },
     {
-      "id": "ivondi-casaca-denim-05",
-      "nombre": "Casaca Denim Cropped Essential",
-      "categoria": "Casacas",
-      "precio_regular": 159.9,
-      "precio_oferta": 129.9,
+      "id": "05-modelo-shantall-azul",
+      "nombre": "Jean Modelo Shantall — Azul",
+      "categoria": "Wide Leg",
+      "precio_regular": 99.9,
+      "precio_oferta": null,
       "imagenes": [
-        "assets/img/products/ivondi-casaca-denim.jpg"
+        "assets/img/products/05-shantall-azul-1.jpg",
+        "assets/img/products/05-shantall-azul-2.jpg",
+        "assets/img/products/05-shantall-azul-3.jpg"
       ],
-      "tallas": ["S", "M", "L"],
+      "tallas": ["28"],
+      "stock_tallas": [
+        { "talla": "28", "stock": 2 }
+      ],
       "colores": [
-        { "nombre": "Índigo Clásico", "hex": "#3B5978" },
-        { "nombre": "Celeste Claro", "hex": "#A9C4DC" }
+        { "nombre": "Azul", "hex": "#2F5586" }
       ],
-      "descripcion": "Casaca denim de largo cropped ligeramente oversize, con botones metálicos inoxidables y bolsillos delanteros con solapa.",
+      "material": "",
+      "descripcion": "Jean Modelo Shantall en tono azul profundo con diseño Wide Leg de pierna suelta y calce estilizado.",
       "en_stock": true,
       "destacado": false
     },
     {
-      "id": "ivondi-conjunto-sastrero-06",
-      "nombre": "Conjunto Chaleco & Pantalón Sastrero",
-      "categoria": "Conjuntos",
-      "precio_regular": 199.9,
-      "precio_oferta": 164.9,
+      "id": "06-modelo-lucero-celeste",
+      "nombre": "Jean Modelo Lucero — Celeste",
+      "categoria": "Flare",
+      "precio_regular": 99.9,
+      "precio_oferta": null,
       "imagenes": [
-        "assets/img/products/ivondi-conjunto-sastrero.jpg"
+        "assets/img/products/06-lucero-celeste-3.jpg",
+        "assets/img/products/06-lucero-celeste-1.jpg",
+        "assets/img/products/06-lucero-celeste-2.jpg"
       ],
-      "tallas": ["S", "M", "L", "28", "30", "32"],
+      "tallas": ["26", "32", "34"],
+      "stock_tallas": [
+        { "talla": "26", "stock": 2 },
+        { "talla": "32", "stock": 1 },
+        { "talla": "34", "stock": 1 }
+      ],
       "colores": [
-        { "nombre": "Palo Rosa", "hex": "#C998A1" },
-        { "nombre": "Crema", "hex": "#EFE7DC" },
-        { "nombre": "Negro", "hex": "#222021" }
+        { "nombre": "Celeste", "hex": "#8AB4D8" }
       ],
-      "descripcion": "Set completo de dos piezas en tela sastrera fresca: chaleco entallado con botones forrados y pantalón de pierna recta y tiro alto.",
+      "material": "",
+      "descripcion": "Jean Modelo Lucero en color celeste con corte Flare acampanado desde la rodilla para estilizar la figura.",
+      "en_stock": true,
+      "destacado": false
+    },
+    {
+      "id": "07-modelo-lucero-azul",
+      "nombre": "Jean Modelo Lucero — Azul",
+      "categoria": "Flare",
+      "precio_regular": 99.9,
+      "precio_oferta": null,
+      "imagenes": [
+        "assets/img/products/07-lucero-azul-1.jpg",
+        "assets/img/products/07-lucero-azul-2.jpg",
+        "assets/img/products/07-lucero-azul-3.jpg"
+      ],
+      "tallas": ["28"],
+      "stock_tallas": [
+        { "talla": "28", "stock": 3 }
+      ],
+      "colores": [
+        { "nombre": "Azul", "hex": "#2F5586" }
+      ],
+      "material": "",
+      "descripcion": "Jean Modelo Lucero en color azul clásico de corte Flare, ideal para combinar con botines o tacones.",
+      "en_stock": true,
+      "destacado": false
+    },
+    {
+      "id": "08-modelo-lucero-negro",
+      "nombre": "Jean Modelo Lucero — Negro",
+      "categoria": "Flare",
+      "precio_regular": 99.9,
+      "precio_oferta": null,
+      "imagenes": [
+        "assets/img/products/08-lucero-negro-3.jpg",
+        "assets/img/products/08-lucero-negro-1.jpg",
+        "assets/img/products/08-lucero-negro-2.jpg"
+      ],
+      "tallas": ["26", "28", "30", "34"],
+      "stock_tallas": [
+        { "talla": "26", "stock": 1 },
+        { "talla": "28", "stock": 3 },
+        { "talla": "30", "stock": 1 },
+        { "talla": "34", "stock": 2 }
+      ],
+      "colores": [
+        { "nombre": "Negro", "hex": "#1E1E20" }
+      ],
+      "material": "",
+      "descripcion": "Jean Modelo Lucero en color negro de corte Flare, elegante y moldeador para llevar del día a la noche.",
+      "en_stock": true,
+      "destacado": true
+    },
+    {
+      "id": "09-modelo-lila-celeste",
+      "nombre": "Jean Modelo Lila — Celeste",
+      "categoria": "Flare",
+      "precio_regular": 99.9,
+      "precio_oferta": null,
+      "imagenes": [
+        "assets/img/products/09-lila-celeste-1.jpg",
+        "assets/img/products/09-lila-celeste-2.jpg",
+        "assets/img/products/09-lila-celeste-3.jpg"
+      ],
+      "tallas": ["26", "34"],
+      "stock_tallas": [
+        { "talla": "26", "stock": 1 },
+        { "talla": "34", "stock": 1 }
+      ],
+      "colores": [
+        { "nombre": "Celeste", "hex": "#8AB4D8" }
+      ],
+      "material": "",
+      "descripcion": "Jean Modelo Lila en tono celeste de corte Flare con costuras frontales que estilizan visualmente la pierna.",
+      "en_stock": true,
+      "destacado": true
+    },
+    {
+      "id": "10-modelo-laila-azul",
+      "nombre": "Jean Modelo Laila — Azul",
+      "categoria": "Flare",
+      "precio_regular": 99.9,
+      "precio_oferta": null,
+      "imagenes": [
+        "assets/img/products/10-laila-azul-1.jpg",
+        "assets/img/products/10-laila-azul-2.jpg",
+        "assets/img/products/10-laila-azul-3.jpg"
+      ],
+      "tallas": ["26"],
+      "stock_tallas": [
+        { "talla": "26", "stock": 1 }
+      ],
+      "colores": [
+        { "nombre": "Azul", "hex": "#2F5586" }
+      ],
+      "material": "",
+      "descripcion": "Jean Modelo Laila en color azul con corte Flare de tiro alto y acabado femenino que realza la silueta.",
       "en_stock": true,
       "destacado": true
     }

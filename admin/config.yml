@@ -46,12 +46,14 @@ collections:
                 name: "categoria"
                 widget: "select"
                 options:
+                  - "Wide Leg"
+                  - "Flare"
+                  - "Straight"
                   - "Pantalones"
                   - "Jeans"
                   - "Polos y Tops"
                   - "Casacas"
                   - "Conjuntos"
-                  - "Vestidos y Faldas"
 
               - label: "Precio Regular (S/)"
                 name: "precio_regular"
@@ -81,12 +83,27 @@ collections:
               - label: "Tallas disponibles"
                 name: "tallas"
                 widget: "list"
-                default: ["28", "30", "32"]
+                default: ["26", "28", "30", "32", "34"]
                 field:
                   label: "Talla"
                   name: "talla"
                   widget: "string"
-                hint: "Ej: 28, 30, 32 o S, M, L."
+                hint: "Ej: 26, 28, 30, 32, 34."
+
+              - label: "Stock por talla"
+                name: "stock_tallas"
+                widget: "list"
+                required: false
+                summary: "Talla {{fields.talla}}: {{fields.stock}} und."
+                fields:
+                  - { label: "Talla", name: "talla", widget: "string" }
+                  - { label: "Unidades disponibles", name: "stock", widget: "number", value_type: "int", min: 0 }
+
+              - label: "Material / Composición"
+                name: "material"
+                widget: "string"
+                required: false
+                hint: "Ej: 98% algodón, 2% spandex"
 
               - label: "Colores"
                 name: "colores"

@@ -73,9 +73,9 @@
         <!-- Enlaces rápidos en escritorio -->
         <nav aria-label="Categorías principales" class="hidden lg:flex items-center gap-5 text-xs font-bold uppercase tracking-wider text-theme-primary">
           <button type="button" data-nav-cat="Todo" class="hover:text-[#7C4E4E] transition">Todo</button>
-          <button type="button" data-nav-cat="Jeans" class="hover:text-[#7C4E4E] transition">Jeans</button>
-          <button type="button" data-nav-cat="Pantalones" class="hover:text-[#7C4E4E] transition">Pantalones</button>
-          <button type="button" data-nav-cat="Conjuntos" class="hover:text-[#7C4E4E] transition">Conjuntos</button>
+          <button type="button" data-nav-cat="Wide Leg" class="hover:text-[#7C4E4E] transition">Wide Leg</button>
+          <button type="button" data-nav-cat="Flare" class="hover:text-[#7C4E4E] transition">Flare</button>
+          <button type="button" data-nav-cat="Straight" class="hover:text-[#7C4E4E] transition">Straight</button>
           <a href="#guia-tallas" class="hover:text-[#7C4E4E] transition">Guía de tallas</a>
         </nav>
 
@@ -172,9 +172,9 @@
 
             <!-- Accesos rápidos -->
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-2 text-xs">
-              <button type="button" data-quick-cat="Jeans" class="px-3.5 py-1.5 rounded-full bg-white/90 border border-theme text-theme-primary font-semibold hover:bg-[#F4B6C9]/50 transition">Jeans Tiro Alto</button>
-              <button type="button" data-quick-cat="Pantalones" class="px-3.5 py-1.5 rounded-full bg-white/90 border border-theme text-theme-primary font-semibold hover:bg-[#F4B6C9]/50 transition">Palazzo Sastrero</button>
-              <button type="button" data-quick-cat="Conjuntos" class="px-3.5 py-1.5 rounded-full bg-white/90 border border-theme text-theme-primary font-semibold hover:bg-[#F4B6C9]/50 transition">Conjuntos</button>
+              <button type="button" data-quick-cat="Wide Leg" class="px-3.5 py-1.5 rounded-full bg-white/90 border border-theme text-theme-primary font-semibold hover:bg-[#F4B6C9]/50 transition">Wide Leg</button>
+              <button type="button" data-quick-cat="Flare" class="px-3.5 py-1.5 rounded-full bg-white/90 border border-theme text-theme-primary font-semibold hover:bg-[#F4B6C9]/50 transition">Flare</button>
+              <button type="button" data-quick-cat="Straight" class="px-3.5 py-1.5 rounded-full bg-white/90 border border-theme text-theme-primary font-semibold hover:bg-[#F4B6C9]/50 transition">Straight</button>
             </div>
           </div>
 
@@ -182,22 +182,22 @@
             <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-lg mx-auto lg:max-w-none">
               <div class="relative rounded-2xl overflow-hidden bg-white p-2 shadow-md border border-theme">
                 <img
-                  src="assets/img/products/ivondi-jean-mom.jpg"
-                  alt="Jean Mom Fit Tiro Alto IVONDI"
-                  class="w-full h-52 sm:h-72 object-cover rounded-xl"
+                  src="assets/img/products/09-lila-celeste-1.jpg"
+                  alt="Jean Modelo Lila Celeste IVONDI"
+                  class="w-full h-52 sm:h-72 object-contain bg-white rounded-xl"
                 />
                 <span class="absolute bottom-4 left-4 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#4A1818] shadow-sm">
-                  Tallas 28 · 30 · 32
+                  Tallas 26 a 34
                 </span>
               </div>
               <div class="relative rounded-2xl overflow-hidden bg-white p-2 shadow-md border border-theme mt-5 sm:mt-8">
                 <img
-                  src="assets/img/products/ivondi-palazzo.jpg"
-                  alt="Pantalón Palazzo Sastrero IVONDI"
-                  class="w-full h-52 sm:h-72 object-cover rounded-xl"
+                  src="assets/img/products/08-lucero-negro-3.jpg"
+                  alt="Jean Modelo Lucero Negro IVONDI"
+                  class="w-full h-52 sm:h-72 object-contain bg-white rounded-xl"
                 />
                 <span class="absolute bottom-4 left-4 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#4A1818] text-white shadow-sm">
-                  Calce Peruano Real
+                  Wide Leg · Flare · Straight
                 </span>
               </div>
             </div>
@@ -260,7 +260,7 @@
 
           <div class="flex items-center gap-3 self-start sm:self-auto">
             <span id="catalog-count" class="text-xs sm:text-sm text-theme-muted font-medium">
-              6 prendas
+              10 prendas
             </span>
             <select
               id="sort-select"
@@ -328,21 +328,31 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-white rounded-2xl p-5 border border-theme text-center shadow-sm">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-[#F4B6C9]/60 text-[#4A1818] mb-2">Talla 28 / S</span>
-            <p class="text-sm font-bold text-theme-primary">Cintura: 64 – 68 cm</p>
-            <p class="text-xs text-theme-muted mt-1">Cadera: 90 – 94 cm</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+          <div class="bg-white rounded-2xl p-4 border border-theme text-center shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-[#F4B6C9]/60 text-[#4A1818] mb-2">Talla 26</span>
+            <p class="text-xs sm:text-sm font-bold text-theme-primary">Cintura: 60 – 63 cm</p>
+            <p class="text-[11px] sm:text-xs text-theme-muted mt-1">Cadera: 86 – 89 cm</p>
           </div>
-          <div class="bg-white rounded-2xl p-5 border border-theme text-center shadow-sm">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-[#F4B6C9]/60 text-[#4A1818] mb-2">Talla 30 / M</span>
-            <p class="text-sm font-bold text-theme-primary">Cintura: 69 – 74 cm</p>
-            <p class="text-xs text-theme-muted mt-1">Cadera: 95 – 99 cm</p>
+          <div class="bg-white rounded-2xl p-4 border border-theme text-center shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-[#F4B6C9]/60 text-[#4A1818] mb-2">Talla 28</span>
+            <p class="text-xs sm:text-sm font-bold text-theme-primary">Cintura: 64 – 68 cm</p>
+            <p class="text-[11px] sm:text-xs text-theme-muted mt-1">Cadera: 90 – 94 cm</p>
           </div>
-          <div class="bg-white rounded-2xl p-5 border border-theme text-center shadow-sm">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-[#F4B6C9]/60 text-[#4A1818] mb-2">Talla 32 / L</span>
-            <p class="text-sm font-bold text-theme-primary">Cintura: 75 – 80 cm</p>
-            <p class="text-xs text-theme-muted mt-1">Cadera: 100 – 105 cm</p>
+          <div class="bg-white rounded-2xl p-4 border border-theme text-center shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-[#F4B6C9]/60 text-[#4A1818] mb-2">Talla 30</span>
+            <p class="text-xs sm:text-sm font-bold text-theme-primary">Cintura: 69 – 74 cm</p>
+            <p class="text-[11px] sm:text-xs text-theme-muted mt-1">Cadera: 95 – 99 cm</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-theme text-center shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-[#F4B6C9]/60 text-[#4A1818] mb-2">Talla 32</span>
+            <p class="text-xs sm:text-sm font-bold text-theme-primary">Cintura: 75 – 80 cm</p>
+            <p class="text-[11px] sm:text-xs text-theme-muted mt-1">Cadera: 100 – 105 cm</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-theme text-center shadow-sm col-span-2 sm:col-span-1">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-[#F4B6C9]/60 text-[#4A1818] mb-2">Talla 34</span>
+            <p class="text-xs sm:text-sm font-bold text-theme-primary">Cintura: 81 – 86 cm</p>
+            <p class="text-[11px] sm:text-xs text-theme-muted mt-1">Cadera: 106 – 111 cm</p>
           </div>
         </div>
       </div>

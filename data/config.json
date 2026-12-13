@@ -3,8 +3,8 @@
     "nombre": "IVONDI — Moda Femenina",
     "moneda": "PEN",
     "simbolo_moneda": "S/",
-    "whatsapp": "51999999999",
-    "whatsapp_display": "+51 999 999 999",
+    "whatsapp": "51989634384",
+    "whatsapp_display": "+51 989 634 384",
     "correo_contacto": "contacto@ivondi.pe",
     "horario_atencion": "Lun a Sáb · 9:00 a.m. - 8:00 p.m."
   },
@@ -14,10 +14,10 @@
     "facebook": "https://facebook.com/ivondi.moda"
   },
   "anuncios": [
-    "IVONDI Moda Femenina · Calce peruano real en tallas 28, 30, 32 y S-L",
+    "IVONDI Moda Femenina · Jeans Wide Leg, Flare y Straight en tallas 26 a 34",
+    "Pedidos directos al WhatsApp +51 989 634 384 · Atención personalizada",
     "Envíos a todo el Perú · Lima y Provincias vía Shalom u Olva Courier",
-    "Paga seguro con Yape, Plin, Transferencia o Contraentrega en Lima",
-    "Envío GRATIS en pedidos desde S/ 180 en toda la tienda"
+    "Paga seguro con Yape, Plin, Transferencia o Contraentrega en Lima"
   ],
   "envios": {
     "monto_envio_gratis": 180,
@@ -52,10 +52,10 @@
     }
   ],
   "banner": {
-    "etiqueta": "NUEVA COLECCIÓN · MODA FEMENINA",
-    "titulo": "Pantalones & Jeans que realzan tu silueta",
-    "subtitulo": "Calce perfecto en tallas 28, 30 y 32. Telas stretch premium, tiros altos y diseños versátiles para todos tus días.",
-    "cta_texto": "Explorar Colección",
-    "destacado_texto": "Hasta 25% OFF en temporada"
+    "etiqueta": "COLECCIÓN DENIM · IVONDI",
+    "titulo": "Jeans Wide Leg, Flare & Straight que realzan tu silueta",
+    "subtitulo": "Descubre nuestros modelos Keyla, Narda, Shantall, Lucero, Lila y Laila en tallas 26 a 34. Calce favorecedor y envíos a todo el Perú.",
+    "cta_texto": "Ver los 10 Modelos",
+    "destacado_texto": "Stock limitado por talla"
   }
 }
