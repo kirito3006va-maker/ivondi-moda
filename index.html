@@ -227,15 +227,15 @@
           <div class="flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2 rounded-xl">
             <span class="text-xl sm:text-2xl shrink-0" aria-hidden="true">🚚</span>
             <div>
-              <h3 class="text-xs sm:text-sm font-bold text-theme-primary">Envíos a Todo el Perú</h3>
-              <p class="text-[11px] sm:text-xs text-theme-muted leading-snug mt-0.5">Delivery Lima/Callao y Shalom u Olva a provincias.</p>
+              <h3 class="text-xs sm:text-sm font-bold text-theme-primary">Envíos vía Agencia Shalom</h3>
+              <p class="text-[11px] sm:text-xs text-theme-muted leading-snug mt-0.5">Despachos desde Huacho a todo el Perú (pagas al recoger).</p>
             </div>
           </div>
           <div class="flex flex-col sm:flex-row items-center sm:items-start gap-2.5 p-2 rounded-xl">
             <span class="text-xl sm:text-2xl shrink-0" aria-hidden="true">💳</span>
             <div>
               <h3 class="text-xs sm:text-sm font-bold text-theme-primary">Pago Seguro</h3>
-              <p class="text-[11px] sm:text-xs text-theme-muted leading-snug mt-0.5">Yape, Plin, Transferencia o Contraentrega en Lima.</p>
+              <p class="text-[11px] sm:text-xs text-theme-muted leading-snug mt-0.5">Yape, Plin, Transferencia o Contraentrega en Huacho.</p>
             </div>
           </div>
         </div>
@@ -382,15 +382,15 @@
         <div class="md:col-span-4 space-y-3">
           <h3 class="text-xs font-bold uppercase tracking-wider text-theme-primary">Envíos y Pagos en Perú</h3>
           <ul class="text-xs sm:text-sm text-theme-muted space-y-1.5">
-            <li>• Delivery en Lima Metropolitana y Callao (24-48h)</li>
-            <li>• Envíos a provincias vía <strong>Shalom</strong> y <strong>Olva Courier</strong></li>
-            <li id="footer-free-shipping-text">• Envío GRATIS en compras desde S/ 180</li>
+            <li>• Despachos desde <strong>Huacho</strong> a todo el Perú</li>
+            <li>• Envíos únicamente vía <strong>Agencia Shalom</strong> (pago en destino al recoger)</li>
+            <li>• <strong>Contraentrega</strong> disponible solo en <strong>Huacho</strong></li>
           </ul>
           <div class="flex flex-wrap gap-1.5 pt-1">
             <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#742384] text-white">Yape</span>
             <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#00C4B4] text-white">Plin</span>
             <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-stone-100 text-stone-700 border border-stone-200">BCP / Interbank / BBVA</span>
-            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-stone-100 text-stone-700 border border-stone-200">Contraentrega Lima</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-stone-100 text-stone-700 border border-stone-200">Contraentrega Huacho</span>
           </div>
         </div>
 
@@ -440,10 +440,9 @@
       </div>
 
       <div class="px-5 py-3 bg-theme-primary border-b border-theme">
-        <p id="free-shipping-msg" class="text-xs font-medium text-theme-primary mb-1.5"></p>
-        <div class="w-full h-2 rounded-full bg-black/10 overflow-hidden">
-          <div id="free-shipping-bar" class="h-full rounded-full bg-[#4A1818] transition-all duration-300" style="width: 0%"></div>
-        </div>
+        <p class="text-xs text-theme-primary leading-snug">
+          🚚 Envíos a todo el Perú por <strong>Agencia Shalom</strong> (pagas el envío al recoger en agencia) · Contraentrega solo en <strong>Huacho</strong>.
+        </p>
       </div>
 
       <div id="cart-items-container" class="flex-1 overflow-y-auto px-5 py-4 space-y-3.5"></div>
@@ -460,7 +459,7 @@
         </div>
 
         <p class="text-[11px] text-theme-muted">
-          El costo de delivery o agencia Shalom/Olva se calcula en el siguiente paso.
+          Sin recargo por traslado a agencia: pagas el envío directamente en Shalom al recoger.
         </p>
 
         <button
@@ -538,41 +537,31 @@
 
           <div>
             <label for="customer-district" class="block text-xs font-semibold text-theme-primary mb-1">Distrito / Ciudad *</label>
-            <input id="customer-district" name="distrito" type="text" required placeholder="Ej. Miraflores / Arequipa" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+            <input id="customer-district" name="distrito" type="text" required placeholder="Ej. Huacho / Miraflores / Trujillo" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
           </div>
         </div>
 
         <div>
           <span class="block text-xs font-semibold text-theme-primary mb-2">Tipo de entrega *</span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label class="cursor-pointer flex items-start gap-2.5 p-3 rounded-xl border border-theme hover:border-[#4A1818] transition has-[:checked]:border-[#4A1818] has-[:checked]:bg-[#F4B6C9]/25">
-              <input type="radio" name="tipo_entrega" value="delivery" checked class="mt-0.5 accent-[#4A1818]" />
-              <div>
-                <span class="block text-xs sm:text-sm font-bold text-theme-primary">Delivery a domicilio</span>
-                <span id="delivery-rate-hint" class="block text-[11px] text-theme-muted">Entrega directa en tu puerta</span>
-              </div>
-            </label>
-
-            <label class="cursor-pointer flex items-start gap-2.5 p-3 rounded-xl border border-theme hover:border-[#4A1818] transition has-[:checked]:border-[#4A1818] has-[:checked]:bg-[#F4B6C9]/25">
-              <input type="radio" name="tipo_entrega" value="agencia" class="mt-0.5 accent-[#4A1818]" />
-              <div>
-                <span class="block text-xs sm:text-sm font-bold text-theme-primary">Agencia Shalom / Olva</span>
-                <span id="agency-rate-hint" class="block text-[11px] text-theme-muted">Recojo en agencia de tu ciudad</span>
-              </div>
-            </label>
-          </div>
+          <label class="cursor-pointer flex items-start gap-2.5 p-3.5 rounded-xl border border-[#4A1818] bg-[#F4B6C9]/25">
+            <input type="radio" name="tipo_entrega" value="agencia_shalom" checked class="mt-0.5 accent-[#4A1818]" />
+            <div>
+              <span class="block text-xs sm:text-sm font-bold text-theme-primary">Agencia Shalom</span>
+              <span class="block text-[11px] text-theme-muted">Sin cobro de traslado · Pagas lo que cobre la agencia al recoger tu pedido</span>
+            </div>
+          </label>
         </div>
 
         <div>
-          <label id="address-label" for="customer-address" class="block text-xs font-semibold text-theme-primary mb-1">Dirección exacta y referencia *</label>
-          <input id="customer-address" name="direccion" type="text" required placeholder="Av. / Jr. / Calle, número, dpto y referencia..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+          <label id="address-label" for="customer-address" class="block text-xs font-semibold text-theme-primary mb-1">Sede de Agencia Shalom de destino (o dirección si eres de Huacho) *</label>
+          <input id="customer-address" name="direccion" type="text" required placeholder="Ej. Agencia Shalom sede Los Olivos / Arequipa (o referencia en Huacho)" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-theme focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
         </div>
 
         <div>
           <span class="block text-xs font-semibold text-theme-primary mb-2">Método de pago *</span>
           <div id="payment-methods-container" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
           <p id="cod-warning" class="hidden mt-2 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
-            Para envíos a provincia, el pago se realiza previo al despacho vía Yape, Plin o transferencia.
+            Recuerda: Contraentrega aplica únicamente para entregas en Huacho. Para envíos por Agencia Shalom a otras ciudades, el pago es previo vía Yape, Plin o transferencia.
           </p>
         </div>
 
@@ -588,8 +577,8 @@
             <span id="summary-savings">- S/ 0.00</span>
           </div>
           <div class="flex justify-between text-theme-muted">
-            <span>Envío (<span id="summary-shipping-label">Delivery</span>)</span>
-            <span id="summary-shipping" class="font-semibold">S/ 0.00</span>
+            <span>Envío (<span id="summary-shipping-label">Agencia Shalom</span>)</span>
+            <span id="summary-shipping" class="font-semibold text-xs sm:text-sm">Pago en destino</span>
           </div>
           <div class="pt-2 border-t border-theme flex justify-between items-center text-base font-bold text-theme-primary">
             <span>Total a pagar</span>

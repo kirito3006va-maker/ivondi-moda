@@ -160,27 +160,12 @@ collections:
               name: "mensaje"
               widget: "string"
 
-          - label: "Configuración de Envíos (Perú)"
+          - label: "Configuración de Envíos (Shalom)"
             name: "envios"
             widget: "object"
             fields:
-              - { label: "Monto mínimo para envío GRATIS (S/)", name: "monto_envio_gratis", widget: "number", value_type: "float" }
-              - label: "Tarifas de envío (S/)"
-                name: "tarifas"
-                widget: "object"
-                fields:
-                  - { label: "Delivery domicilio Lima / Callao", name: "delivery_lima", widget: "number", value_type: "float" }
-                  - { label: "Agencia Shalom / Olva (Lima)", name: "agencia_lima", widget: "number", value_type: "float" }
-                  - { label: "Courier domicilio Provincias", name: "delivery_provincia", widget: "number", value_type: "float" }
-                  - { label: "Agencia Shalom / Olva Provincias", name: "agencia_provincia", widget: "number", value_type: "float" }
-              - label: "Tiempos estimados de entrega"
-                name: "tiempos"
-                widget: "object"
-                fields:
-                  - { label: "Tiempo Delivery Lima", name: "delivery_lima", widget: "string" }
-                  - { label: "Tiempo Agencia Lima", name: "agencia_lima", widget: "string" }
-                  - { label: "Tiempo Delivery Provincias", name: "delivery_provincia", widget: "string" }
-                  - { label: "Tiempo Agencia Provincias", name: "agencia_provincia", widget: "string" }
+              - { label: "Modalidad de envío", name: "modalidad", widget: "string", default: "Agencia Shalom" }
+              - { label: "Nota visible para el cliente", name: "nota_envio", widget: "string" }
 
           - label: "Métodos de Pago"
             name: "metodos_pago"

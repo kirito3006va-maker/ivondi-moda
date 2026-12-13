@@ -2,7 +2,6 @@ import {
   PERU_DEPARTMENTS,
   calculateShipping,
   formatCurrency,
-  isLimaOrCallao,
   processCheckoutOrder
 } from './checkout.js';
 
@@ -259,11 +258,30 @@ async function loadStoreData() {
     };
   });
 
-  // Limpiar de localStorage productos que ya no existen en el catálogo actual
-  const validIds = new Set(state.products.map((p) => p.id));
-  const cleanedCart = state.cart.filter((item) => validIds.has(item.id));
-  if (cleanedCart.length !== state.cart.length) {
-    state.cart = cleanedCart;
+  // Limpiar de localStorage productos eliminados y sincronizar precios/nombres actuales
+  const validMap = new Map(state.products.map((p) => [p.id, p]));
+  const syncedCart = [];
+  let cartChanged = false;
+  for (const item of state.cart) {
+    const prod = validMap.get(item.id);
+    if (!prod) {
+      cartChanged = true;
+      continue;
+    }
+    const eff = getEffectivePrice(prod);
+    const reg = Number(prod.precio_regular) || eff;
+    if (item.nombre !== prod.nombre || item.precio_efectivo !== eff || item.precio_regular !== reg) {
+      cartChanged = true;
+    }
+    syncedCart.push({
+      ...item,
+      nombre: prod.nombre,
+      precio_regular: reg,
+      precio_efectivo: eff
+    });
+  }
+  if (cartChanged) {
+    state.cart = syncedCart;
     saveCart();
   }
 }
@@ -300,11 +318,6 @@ function renderFooterInfo() {
   const cfg = state.config;
   const yearEl = document.getElementById('current-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-  const freeText = document.getElementById('footer-free-shipping-text');
-  if (freeText && cfg?.envios?.monto_envio_gratis) {
-    freeText.textContent = `• Envío GRATIS en compras desde ${formatCurrency(cfg.envios.monto_envio_gratis, getSymbol())}`;
-  }
 
   const socialsEl = document.getElementById('footer-socials');
   if (socialsEl) {
@@ -967,20 +980,6 @@ function renderCart() {
 
   if (checkoutBtn) checkoutBtn.disabled = count === 0;
 
-  const freeMin = Number(state.config?.envios?.monto_envio_gratis ?? 180);
-  const freeMsg = document.getElementById('free-shipping-msg');
-  const freeBar = document.getElementById('free-shipping-bar');
-  if (freeMsg && freeBar) {
-    const progress = Math.min(100, Math.round((subtotal / freeMin) * 100));
-    freeBar.style.width = `${progress}%`;
-    if (subtotal >= freeMin && subtotal > 0) {
-      freeMsg.innerHTML = '🎉 <strong>¡Felicidades!</strong> Tu pedido califica para <strong>envío GRATIS</strong>';
-    } else {
-      const remaining = Math.max(0, freeMin - subtotal);
-      freeMsg.innerHTML = `Te faltan <strong>${formatCurrency(remaining, symbol)}</strong> para obtener envío GRATIS`;
-    }
-  }
-
   const container = document.getElementById('cart-items-container');
   if (!container) return;
 
@@ -1071,7 +1070,7 @@ function initCheckoutFields() {
   const methods = state.config?.metodos_pago || [
     { id: 'Yape / Plin', nombre: 'Yape / Plin', detalle: 'Inmediato' },
     { id: 'Transferencia Bancaria', nombre: 'Transferencia', detalle: 'BCP / Interbank' },
-    { id: 'Contraentrega', nombre: 'Contraentrega', detalle: 'Solo Lima' }
+    { id: 'Contraentrega (Solo Huacho)', nombre: 'Contraentrega (Solo Huacho)', detalle: 'Solo Huacho' }
   ];
 
   if (payContainer) {
@@ -1097,51 +1096,14 @@ function updateCheckoutSummary() {
   const form = document.getElementById('checkout-form');
   if (!form) return;
 
-  const department = form.departamento?.value || 'Lima';
-  const deliveryType = form.querySelector('input[name="tipo_entrega"]:checked')?.value || 'delivery';
+  const district = (form.distrito?.value || '').trim().toLowerCase();
+  const isHuacho = district.includes('huacho');
   const paymentMethod = form.querySelector('input[name="metodo_pago"]:checked')?.value || '';
-
-  const shippingInfo = calculateShipping({
-    subtotal,
-    department,
-    deliveryType,
-    shippingConfig: state.config?.envios
-  });
-
-  const tarifas = state.config?.envios?.tarifas || {};
-  const local = isLimaOrCallao(department);
-  const deliveryHint = document.getElementById('delivery-rate-hint');
-  const agencyHint = document.getElementById('agency-rate-hint');
-  const addrLabel = document.getElementById('address-label');
-  const addrInput = document.getElementById('customer-address');
-
-  if (deliveryHint) {
-    const rate = local ? tarifas.delivery_lima : tarifas.delivery_provincia;
-    deliveryHint.textContent = shippingInfo.isFree && deliveryType === 'delivery'
-      ? '¡GRATIS en este pedido!'
-      : `Tarifa: ${formatCurrency(rate ?? 10, symbol)}`;
-  }
-
-  if (agencyHint) {
-    const rate = local ? tarifas.agencia_lima : tarifas.agencia_provincia;
-    agencyHint.textContent = shippingInfo.isFree && deliveryType === 'agencia'
-      ? '¡GRATIS en este pedido!'
-      : `Shalom / Olva: ${formatCurrency(rate ?? 12, symbol)}`;
-  }
-
-  if (addrLabel && addrInput) {
-    if (deliveryType === 'agencia') {
-      addrLabel.textContent = 'Agencia Shalom u Olva de preferencia y sede *';
-      addrInput.placeholder = 'Ej. Shalom sede Miraflores / Olva sede Trujillo Centro';
-    } else {
-      addrLabel.textContent = 'Dirección exacta y referencia *';
-      addrInput.placeholder = 'Av. / Jr. / Calle, número, dpto y referencia...';
-    }
-  }
+  const shippingInfo = calculateShipping();
 
   const codWarning = document.getElementById('cod-warning');
   if (codWarning) {
-    codWarning.classList.toggle('hidden', !(paymentMethod.toLowerCase().includes('contraentrega') && !local));
+    codWarning.classList.toggle('hidden', !(paymentMethod.toLowerCase().includes('contraentrega') && !isHuacho));
   }
 
   const countEl = document.getElementById('checkout-items-count');
@@ -1165,8 +1127,7 @@ function updateCheckoutSummary() {
 
   const shipEl = document.getElementById('summary-shipping');
   if (shipEl) {
-    shipEl.textContent = shippingInfo.isFree ? 'GRATIS' : formatCurrency(shippingInfo.cost, symbol);
-    shipEl.classList.toggle('text-emerald-600', shippingInfo.isFree);
+    shipEl.textContent = shippingInfo.displayText;
   }
 
   const savRow = document.getElementById('summary-savings-row');
@@ -1182,7 +1143,7 @@ function updateCheckoutSummary() {
     }
   }
 
-  document.getElementById('summary-total').textContent = formatCurrency(subtotal + shippingInfo.cost, symbol);
+  document.getElementById('summary-total').textContent = formatCurrency(subtotal, symbol);
 }
 
 function openCheckoutModal() {
@@ -1212,7 +1173,7 @@ function handleCheckoutSubmit(event) {
   const celular = form.celular.value.replace(/\s+/g, '').trim();
   const departamento = form.departamento.value;
   const distrito = form.distrito.value.trim();
-  const tipo_entrega = form.querySelector('input[name="tipo_entrega"]:checked')?.value || 'delivery';
+  const tipo_entrega = form.querySelector('input[name="tipo_entrega"]:checked')?.value || 'agencia_shalom';
   const direccion = form.direccion.value.trim();
   const metodo_pago = form.querySelector('input[name="metodo_pago"]:checked')?.value || 'Yape / Plin';
 
@@ -1226,17 +1187,12 @@ function handleCheckoutSubmit(event) {
   if (nombre.length < 3) return showError('Por favor ingresa tu nombre completo.');
   if (!/^9\d{8}$/.test(celular)) return showError('Ingresa un número celular peruano válido de 9 dígitos (ej. 987654321).');
   if (distrito.length < 2) return showError('Por favor indica tu distrito o ciudad.');
-  if (direccion.length < 5) return showError('Ingresa tu dirección exacta o agencia Shalom/Olva de preferencia.');
+  if (direccion.length < 4) return showError('Indica la sede de Agencia Shalom de destino (o tu referencia en Huacho).');
 
   errorEl?.classList.add('hidden');
 
   const { subtotal, savings } = getCartTotals();
-  const shippingInfo = calculateShipping({
-    subtotal,
-    department: departamento,
-    deliveryType: tipo_entrega,
-    shippingConfig: state.config?.envios
-  });
+  const shippingInfo = calculateShipping();
 
   const payload = {
     items: state.cart,
@@ -1244,10 +1200,10 @@ function handleCheckoutSubmit(event) {
     totals: {
       subtotal,
       savings,
-      shippingCost: shippingInfo.cost,
+      shippingCost: 0,
       shippingLabel: shippingInfo.label,
-      isFreeShipping: shippingInfo.isFree,
-      grandTotal: subtotal + shippingInfo.cost
+      isFreeShipping: false,
+      grandTotal: subtotal
     }
   };
 
@@ -1319,6 +1275,7 @@ function bindEvents() {
 
   const checkoutForm = document.getElementById('checkout-form');
   checkoutForm?.addEventListener('change', updateCheckoutSummary);
+  checkoutForm?.addEventListener('input', updateCheckoutSummary);
   checkoutForm?.addEventListener('submit', handleCheckoutSubmit);
 
   document.getElementById('copy-order-btn')?.addEventListener('click', async () => {

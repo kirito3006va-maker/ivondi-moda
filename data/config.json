@@ -14,25 +14,14 @@
     "facebook": "https://facebook.com/ivondi.moda"
   },
   "anuncios": [
-    "IVONDI Moda Femenina · Jeans Wide Leg, Flare y Straight en tallas 26 a 34",
-    "Pedidos directos al WhatsApp +51 989 634 384 · Atención personalizada",
-    "Envíos a todo el Perú · Lima y Provincias vía Shalom u Olva Courier",
-    "Paga seguro con Yape, Plin, Transferencia o Contraentrega en Lima"
+    "IVONDI Moda Femenina · Jeans Metal en cortes Wide Leg, Flare y Straight",
+    "Tienda en Huacho · Envíos a todo el Perú exclusivamente vía Agencia Shalom",
+    "Paga con Yape, Plin, Transferencia o Contraentrega (Solo Huacho)",
+    "Pedidos directos al WhatsApp +51 989 634 384 · Atención personalizada"
   ],
   "envios": {
-    "monto_envio_gratis": 180,
-    "tarifas": {
-      "delivery_lima": 10,
-      "agencia_lima": 8,
-      "delivery_provincia": 18,
-      "agencia_provincia": 12
-    },
-    "tiempos": {
-      "delivery_lima": "24 a 48 horas hábiles",
-      "agencia_lima": "24 horas hábiles (recojo en agencia)",
-      "delivery_provincia": "2 a 4 días hábiles",
-      "agencia_provincia": "2 a 3 días hábiles vía Shalom / Olva"
-    }
+    "modalidad": "Agencia Shalom",
+    "nota_envio": "Sin recargo de traslado a agencia · Pagas el envío al recoger tu pedido en Shalom"
   },
   "metodos_pago": [
     {
@@ -46,16 +35,16 @@
       "detalle": "Sin comisiones adicionales"
     },
     {
-      "id": "Contraentrega",
-      "nombre": "Contraentrega (Solo Lima Metropolitana y Callao)",
-      "detalle": "Pagas al recibir tu pedido en efectivo o Yape"
+      "id": "Contraentrega (Solo Huacho)",
+      "nombre": "Contraentrega (Solo Huacho)",
+      "detalle": "Pagas al recibir tu pedido únicamente en Huacho"
     }
   ],
   "banner": {
-    "etiqueta": "COLECCIÓN DENIM · IVONDI",
-    "titulo": "Jeans Wide Leg, Flare & Straight que realzan tu silueta",
-    "subtitulo": "Descubre nuestros modelos Keyla, Narda, Shantall, Lucero, Lila y Laila en tallas 26 a 34. Calce favorecedor y envíos a todo el Perú.",
+    "etiqueta": "COLECCIÓN DENIM · IVONDI HUACHO",
+    "titulo": "Jeans Metal Wide Leg, Flare & Straight",
+    "subtitulo": "Descubre nuestros modelos Keyla, Narda, Shantall, Lucero, Lila y Laila en tallas 26 a 34. Despachos desde Huacho a todo el Perú vía Agencia Shalom.",
     "cta_texto": "Ver los 10 Modelos",
-    "destacado_texto": "Stock limitado por talla"
+    "destacado_texto": "Precio único S/ 72.00"
   }
 }

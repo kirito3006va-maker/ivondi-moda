@@ -1,379 +1,247 @@
 {
   "productos": [
     {
-      "en_stock": true,
+      "id": "01-modelo-keyla-plomo",
+      "nombre": "Jeans Metal Modelo Keyla Plomo",
+      "categoria": "Wide Leg",
+      "precio_regular": 72,
+      "precio_oferta": null,
       "imagenes": [
         "assets/img/products/01-keyla-plomo-2.jpg",
         "assets/img/products/01-keyla-plomo-1.jpg",
         "assets/img/products/01-keyla-plomo-3.jpg"
       ],
-      "precio_regular": 18,
-      "material": "98% algodón, 2% spandex",
+      "tallas": ["28", "32", "34"],
       "stock_tallas": [
-        {
-          "talla": "28",
-          "stock": 5
-        },
-        {
-          "talla": "32",
-          "stock": 3
-        },
-        {
-          "talla": "34",
-          "stock": 1
-        }
+        { "talla": "28", "stock": 5 },
+        { "talla": "32", "stock": 3 },
+        { "talla": "34", "stock": 1 }
       ],
-      "destacado": true,
-      "nombre": "Jean Modelo Keyla — Plomo",
-      "precio_oferta": null,
-      "descripcion": "Jean Modelo Keyla en color plomo de corte Wide Leg, confeccionado en 98% algodón y 2% spandex para brindar estructura, comodidad y un calce favorecedor.",
       "colores": [
-        {
-          "nombre": "Plomo",
-          "hex": "#6E7278"
-        }
+        { "nombre": "Plomo", "hex": "#6E7278" }
       ],
-      "categoria": "Wide Leg",
-      "id": "01-modelo-keyla-plomo",
-      "tallas": [
-        "28",
-        "32",
-        "34"
-      ]
+      "material": "98% algodón, 2% spandex",
+      "descripcion": "Jeans Metal Modelo Keyla Plomo de corte Wide Leg, confeccionado en 98% algodón y 2% spandex para brindar estructura, comodidad y un calce favorecedor.",
+      "en_stock": true,
+      "destacado": true
     },
     {
-      "en_stock": true,
+      "id": "02-modelo-keyla-azul",
+      "nombre": "Jeans Metal Modelo Keyla Azul",
+      "categoria": "Wide Leg",
+      "precio_regular": 72,
+      "precio_oferta": null,
       "imagenes": [
         "assets/img/products/02-keyla-azul-2.jpg",
         "assets/img/products/02-keyla-azul-1.jpg",
         "assets/img/products/02-keyla-azul-3.jpg"
       ],
-      "precio_regular": 99.9,
-      "material": "98% algodón, 2% spandex",
+      "tallas": ["28", "32", "34"],
       "stock_tallas": [
-        {
-          "talla": "28",
-          "stock": 6
-        },
-        {
-          "talla": "32",
-          "stock": 10
-        },
-        {
-          "talla": "34",
-          "stock": 5
-        }
+        { "talla": "28", "stock": 6 },
+        { "talla": "32", "stock": 10 },
+        { "talla": "34", "stock": 5 }
       ],
-      "destacado": true,
-      "nombre": "Jean Modelo Keyla — Azul",
-      "precio_oferta": null,
-      "descripcion": "Jean Modelo Keyla en color azul clásico de corte Wide Leg, elaborado en 98% algodón y 2% spandex con caída amplia y pretina estilizada.",
       "colores": [
-        {
-          "nombre": "Azul",
-          "hex": "#2F5586"
-        }
+        { "nombre": "Azul", "hex": "#2F5586" }
       ],
-      "categoria": "Wide Leg",
-      "id": "02-modelo-keyla-azul",
-      "tallas": [
-        "28",
-        "32",
-        "34"
-      ]
+      "material": "98% algodón, 2% spandex",
+      "descripcion": "Jeans Metal Modelo Keyla Azul clásico de corte Wide Leg, elaborado en 98% algodón y 2% spandex con caída amplia y pretina estilizada.",
+      "en_stock": true,
+      "destacado": true
     },
     {
-      "en_stock": true,
+      "id": "03-modelo-narda-celeste",
+      "nombre": "Jeans Metal Modelo Narda Celeste",
+      "categoria": "Straight",
+      "precio_regular": 72,
+      "precio_oferta": null,
       "imagenes": [
         "assets/img/products/03-narda-celeste-3.jpg",
         "assets/img/products/03-narda-celeste-2.jpg",
         "assets/img/products/03-narda-celeste-1.jpg"
       ],
-      "precio_regular": 99.9,
-      "material": "",
+      "tallas": ["26", "32", "34"],
       "stock_tallas": [
-        {
-          "talla": "26",
-          "stock": 1
-        },
-        {
-          "talla": "32",
-          "stock": 6
-        },
-        {
-          "talla": "34",
-          "stock": 4
-        }
+        { "talla": "26", "stock": 1 },
+        { "talla": "32", "stock": 6 },
+        { "talla": "34", "stock": 4 }
       ],
-      "destacado": true,
-      "nombre": "Jean Modelo Narda — Celeste",
-      "precio_oferta": null,
-      "descripcion": "Jean Modelo Narda en tono celeste de corte Straight (pierna recta), versátil y atemporal para looks casuales o de oficina.",
       "colores": [
-        {
-          "nombre": "Celeste",
-          "hex": "#8AB4D8"
-        }
+        { "nombre": "Celeste", "hex": "#8AB4D8" }
       ],
-      "categoria": "Straight",
-      "id": "03-modelo-narda-celeste",
-      "tallas": [
-        "26",
-        "32",
-        "34"
-      ]
+      "material": "",
+      "descripcion": "Jeans Metal Modelo Narda Celeste de corte Straight (pierna recta), versátil y atemporal para looks casuales o de oficina.",
+      "en_stock": true,
+      "destacado": true
     },
     {
-      "en_stock": true,
+      "id": "04-modelo-shantall-celeste",
+      "nombre": "Jeans Metal Modelo Shantall Celeste",
+      "categoria": "Wide Leg",
+      "precio_regular": 72,
+      "precio_oferta": null,
       "imagenes": [
         "assets/img/products/04-shantall-celeste-2.jpg",
         "assets/img/products/04-shantall-celeste-1.jpg",
         "assets/img/products/04-shantall-celeste-3.jpg"
       ],
-      "precio_regular": 99.9,
-      "material": "",
+      "tallas": ["26", "34"],
       "stock_tallas": [
-        {
-          "talla": "26",
-          "stock": 1
-        },
-        {
-          "talla": "34",
-          "stock": 1
-        }
+        { "talla": "26", "stock": 1 },
+        { "talla": "34", "stock": 1 }
       ],
-      "destacado": false,
-      "nombre": "Jean Modelo Shantall — Celeste",
-      "precio_oferta": null,
-      "descripcion": "Jean Modelo Shantall en color celeste de silueta Wide Leg, con tiro alto favorecedor y caída fluida que alarga las piernas.",
       "colores": [
-        {
-          "nombre": "Celeste",
-          "hex": "#8AB4D8"
-        }
+        { "nombre": "Celeste", "hex": "#8AB4D8" }
       ],
-      "categoria": "Wide Leg",
-      "id": "04-modelo-shantall-celeste",
-      "tallas": [
-        "26",
-        "34"
-      ]
+      "material": "",
+      "descripcion": "Jeans Metal Modelo Shantall Celeste de silueta Wide Leg, con tiro alto favorecedor y caída fluida que alarga las piernas.",
+      "en_stock": true,
+      "destacado": false
     },
     {
-      "en_stock": true,
+      "id": "05-modelo-shantall-azul",
+      "nombre": "Jeans Metal Modelo Shantall Azul",
+      "categoria": "Wide Leg",
+      "precio_regular": 72,
+      "precio_oferta": null,
       "imagenes": [
         "assets/img/products/05-shantall-azul-1.jpg",
         "assets/img/products/05-shantall-azul-2.jpg",
         "assets/img/products/05-shantall-azul-3.jpg"
       ],
-      "precio_regular": 99.9,
-      "material": "",
+      "tallas": ["28"],
       "stock_tallas": [
-        {
-          "talla": "28",
-          "stock": 2
-        }
+        { "talla": "28", "stock": 2 }
       ],
-      "destacado": false,
-      "nombre": "Jean Modelo Shantall — Azul",
-      "precio_oferta": null,
-      "descripcion": "Jean Modelo Shantall en tono azul profundo con diseño Wide Leg de pierna suelta y calce estilizado.",
       "colores": [
-        {
-          "nombre": "Azul",
-          "hex": "#2F5586"
-        }
+        { "nombre": "Azul", "hex": "#2F5586" }
       ],
-      "categoria": "Wide Leg",
-      "id": "05-modelo-shantall-azul",
-      "tallas": [
-        "28"
-      ]
+      "material": "",
+      "descripcion": "Jeans Metal Modelo Shantall Azul profundo con diseño Wide Leg de pierna suelta y calce estilizado.",
+      "en_stock": true,
+      "destacado": false
     },
     {
-      "en_stock": true,
+      "id": "06-modelo-lucero-celeste",
+      "nombre": "Jeans Metal Modelo Lucero Celeste",
+      "categoria": "Flare",
+      "precio_regular": 72,
+      "precio_oferta": null,
       "imagenes": [
         "assets/img/products/06-lucero-celeste-3.jpg",
         "assets/img/products/06-lucero-celeste-1.jpg",
         "assets/img/products/06-lucero-celeste-2.jpg"
       ],
-      "precio_regular": 99.9,
-      "material": "",
+      "tallas": ["26", "32", "34"],
       "stock_tallas": [
-        {
-          "talla": "26",
-          "stock": 2
-        },
-        {
-          "talla": "32",
-          "stock": 1
-        },
-        {
-          "talla": "34",
-          "stock": 1
-        }
+        { "talla": "26", "stock": 2 },
+        { "talla": "32", "stock": 1 },
+        { "talla": "34", "stock": 1 }
       ],
-      "destacado": false,
-      "nombre": "Jean Modelo Lucero — Celeste",
-      "precio_oferta": null,
-      "descripcion": "Jean Modelo Lucero en color celeste con corte Flare acampanado desde la rodilla para estilizar la figura.",
       "colores": [
-        {
-          "nombre": "Celeste",
-          "hex": "#8AB4D8"
-        }
+        { "nombre": "Celeste", "hex": "#8AB4D8" }
       ],
-      "categoria": "Flare",
-      "id": "06-modelo-lucero-celeste",
-      "tallas": [
-        "26",
-        "32",
-        "34"
-      ]
+      "material": "",
+      "descripcion": "Jeans Metal Modelo Lucero Celeste con corte Flare acampanado desde la rodilla para estilizar la figura.",
+      "en_stock": true,
+      "destacado": false
     },
     {
-      "en_stock": true,
+      "id": "07-modelo-lucero-azul",
+      "nombre": "Jeans Metal Modelo Lucero Azul",
+      "categoria": "Flare",
+      "precio_regular": 72,
+      "precio_oferta": null,
       "imagenes": [
         "assets/img/products/07-lucero-azul-1.jpg",
         "assets/img/products/07-lucero-azul-2.jpg",
         "assets/img/products/07-lucero-azul-3.jpg"
       ],
-      "precio_regular": 99.9,
-      "material": "",
+      "tallas": ["28"],
       "stock_tallas": [
-        {
-          "talla": "28",
-          "stock": 3
-        }
+        { "talla": "28", "stock": 3 }
       ],
-      "destacado": false,
-      "nombre": "Jean Modelo Lucero — Azul",
-      "precio_oferta": null,
-      "descripcion": "Jean Modelo Lucero en color azul clásico de corte Flare, ideal para combinar con botines o tacones.",
       "colores": [
-        {
-          "nombre": "Azul",
-          "hex": "#2F5586"
-        }
+        { "nombre": "Azul", "hex": "#2F5586" }
       ],
-      "categoria": "Flare",
-      "id": "07-modelo-lucero-azul",
-      "tallas": [
-        "28"
-      ]
+      "material": "",
+      "descripcion": "Jeans Metal Modelo Lucero Azul clásico de corte Flare, ideal para combinar con botines o tacones.",
+      "en_stock": true,
+      "destacado": false
     },
     {
-      "en_stock": true,
+      "id": "08-modelo-lucero-negro",
+      "nombre": "Jeans Metal Modelo Lucero Negro",
+      "categoria": "Flare",
+      "precio_regular": 72,
+      "precio_oferta": null,
       "imagenes": [
         "assets/img/products/08-lucero-negro-3.jpg",
         "assets/img/products/08-lucero-negro-1.jpg",
         "assets/img/products/08-lucero-negro-2.jpg"
       ],
-      "precio_regular": 99.9,
-      "material": "",
+      "tallas": ["26", "28", "30", "34"],
       "stock_tallas": [
-        {
-          "talla": "26",
-          "stock": 1
-        },
-        {
-          "talla": "28",
-          "stock": 3
-        },
-        {
-          "talla": "30",
-          "stock": 1
-        },
-        {
-          "talla": "34",
-          "stock": 2
-        }
+        { "talla": "26", "stock": 1 },
+        { "talla": "28", "stock": 3 },
+        { "talla": "30", "stock": 1 },
+        { "talla": "34", "stock": 2 }
       ],
-      "destacado": true,
-      "nombre": "Jean Modelo Lucero — Negro",
-      "precio_oferta": null,
-      "descripcion": "Jean Modelo Lucero en color negro de corte Flare, elegante y moldeador para llevar del día a la noche.",
       "colores": [
-        {
-          "nombre": "Negro",
-          "hex": "#1E1E20"
-        }
+        { "nombre": "Negro", "hex": "#1E1E20" }
       ],
-      "categoria": "Flare",
-      "id": "08-modelo-lucero-negro",
-      "tallas": [
-        "26",
-        "28",
-        "30",
-        "34"
-      ]
+      "material": "",
+      "descripcion": "Jeans Metal Modelo Lucero Negro de corte Flare, elegante y moldeador para llevar del día a la noche.",
+      "en_stock": true,
+      "destacado": true
     },
     {
-      "en_stock": true,
+      "id": "09-modelo-lila-celeste",
+      "nombre": "Jeans Metal Modelo Lila Celeste",
+      "categoria": "Flare",
+      "precio_regular": 72,
+      "precio_oferta": null,
       "imagenes": [
         "assets/img/products/09-lila-celeste-1.jpg",
         "assets/img/products/09-lila-celeste-2.jpg",
         "assets/img/products/09-lila-celeste-3.jpg"
       ],
-      "precio_regular": 99.9,
-      "material": "",
+      "tallas": ["26", "34"],
       "stock_tallas": [
-        {
-          "talla": "26",
-          "stock": 1
-        },
-        {
-          "talla": "34",
-          "stock": 1
-        }
+        { "talla": "26", "stock": 1 },
+        { "talla": "34", "stock": 1 }
       ],
-      "destacado": true,
-      "nombre": "Jean Modelo Lila — Celeste",
-      "precio_oferta": null,
-      "descripcion": "Jean Modelo Lila en tono celeste de corte Flare con costuras frontales que estilizan visualmente la pierna.",
       "colores": [
-        {
-          "nombre": "Celeste",
-          "hex": "#8AB4D8"
-        }
+        { "nombre": "Celeste", "hex": "#8AB4D8" }
       ],
-      "categoria": "Flare",
-      "id": "09-modelo-lila-celeste",
-      "tallas": [
-        "26",
-        "34"
-      ]
+      "material": "",
+      "descripcion": "Jeans Metal Modelo Lila Celeste de corte Flare con costuras frontales que estilizan visualmente la pierna.",
+      "en_stock": true,
+      "destacado": true
     },
     {
-      "en_stock": true,
+      "id": "10-modelo-laila-azul",
+      "nombre": "Jeans Metal Modelo Laila Azul",
+      "categoria": "Flare",
+      "precio_regular": 72,
+      "precio_oferta": null,
       "imagenes": [
         "assets/img/products/10-laila-azul-1.jpg",
         "assets/img/products/10-laila-azul-2.jpg",
         "assets/img/products/10-laila-azul-3.jpg"
       ],
-      "precio_regular": 99.9,
-      "material": "",
+      "tallas": ["26"],
       "stock_tallas": [
-        {
-          "talla": "26",
-          "stock": 1
-        }
+        { "talla": "26", "stock": 1 }
       ],
-      "destacado": true,
-      "nombre": "Jean Modelo Laila — Azul",
-      "precio_oferta": null,
-      "descripcion": "Jean Modelo Laila en color azul con corte Flare de tiro alto y acabado femenino que realza la silueta.",
       "colores": [
-        {
-          "nombre": "Azul",
-          "hex": "#2F5586"
-        }
+        { "nombre": "Azul", "hex": "#2F5586" }
       ],
-      "categoria": "Flare",
-      "id": "10-modelo-laila-azul",
-      "tallas": [
-        "26"
-      ]
+      "material": "",
+      "descripcion": "Jeans Metal Modelo Laila Azul con corte Flare de tiro alto y acabado femenino que realza la silueta.",
+      "en_stock": true,
+      "destacado": true
     }
   ]
 }
